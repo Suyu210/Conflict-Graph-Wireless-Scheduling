@@ -95,6 +95,8 @@ Now change the leaf rewards to 5, 1, and 1. WDR still begins with B, but the thr
 
 The same graph explains why the feasible family is generally not a matroid. Both $\{A\}$ and $\{B,C,D\}$ are independent, but no element of the larger set can be added to the smaller one while preserving independence. The usual matroid augmentation property fails. This concerns independent **vertex** sets, rather than the acyclic edge sets of a graphic matroid.
 
+For the standard connection between greedy optimization and matroids, see [UMass Advanced Algorithms, Lecture 5](https://people.cs.umass.edu/~mcgregor/611S24/lec05.pdf). The two numerical examples and the strict resource-packing bound below have [reproducible finite checks](../reports/mathematical_checks.md).
+
 ## A standard bound for the strict reward-greedy baseline
 
 Some structure is nevertheless available from the resource sets. Suppose all rewards are nonnegative, each $Q_i$ is nonempty, and
@@ -132,6 +134,8 @@ For $n$ candidates, $k\le n$ selected actions, $m$ users, and $L$ PRBs, the curr
 
 The graph stores dense $n\times n$ arrays. WDR extracts and reduces the active pressure submatrix repeatedly; current code does not maintain row sums incrementally. The experiment builds a shared graph before running the solvers, even though Mask Matrix's own selection does not require it. Therefore graph-build time and solver time must be reported separately.
 
+The [full computational analysis](05_computational_structure.md) includes setup/storage costs, finite termination, all operation-count fields, CPU repetitions and hardware-affinity qualifications. [Representation comparison](07_representation_and_method_comparison.md) keeps these computational questions separate from domain capability.
+
 ## Reusing relations across slots
 
 [incremental_graph.py](../rrmbg/incremental_graph.py) caches pair relations using each candidate's users, action type, interval, and duplicate-occurrence index. The slot number and reward are excluded, allowing structurally unchanged candidates to reuse their relations across slots. The selected schedule is recomputed.
@@ -149,3 +153,5 @@ The centralized row is another heuristic. It is not a global optimum or an upper
 The extension also uses a separate scoring model: its final objective subtracts inter-cell penalties and a global PRB-sharing term, while its local solvers use their local models. Local soft penalties are not subtracted by the distributed evaluator. In addition, the global graph's inter-cell pressure includes an MU-dependent factor absent from the final inter-cell pair penalty. The aggregate term counts PUSCH actions across all cells, including non-neighboring cells. These choices mean the selection pressure and reported objective are not identical functions.
 
 The extension is useful for inspecting a particular information/cost tradeoff. It does not currently establish distributed convergence, global hard feasibility under all budgets, or an approximation guarantee for the single-cell objective. Its results should be interpreted within its own [evaluation protocol](04_evaluation.md), separately from the main single-cell comparisons.
+
+The [extension analysis](06_extensions_and_research_directions.md) supplies the complete message-cost equations, update lifecycle, conditional soft-information error bound, and status of the original research directions.

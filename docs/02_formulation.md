@@ -83,6 +83,8 @@ $$
 
 This is maximum-weight independent set (MWIS) on the candidate conflict graph. Equivalently, it is weighted set packing on the sets $Q_i$. An MU2 candidate uses each of its two user identities once and occupies its PRB interval as one joint action; its internal sharing does not create a self-conflict.
 
+An **independent** set contains no conflict edge; a **maximal** independent set admits no additional compatible vertex; a **maximum-weight** independent set achieves the largest total reward. The first two properties do not imply the third. [NetworkX's definition](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.mis.maximal_independent_set.html) gives the standard maximality distinction; this project implements its own solvers.
+
 ### Why resource matrices describe the same binary problem
 
 Define candidate-user incidence $U_{iu}=\mathbf1[u\in\mathcal U_i]$ and candidate-PRB incidence $R_{ir}=\mathbf1[r\in I_i]$. Strict feasibility can also be written
@@ -135,6 +137,8 @@ subject to the condition's hard-edge inequalities. The factor $1/2$ prevents dou
 
 For example, three PUSCH actions sharing a PRB incur aggregate cost $0.35$ at threshold two; four incur $1.40$. A cost triggered by joint occupancy is different from forbidding every pair. The implementation evaluates that aggregate function directly; it does not construct a hypergraph solver.
 
+More generally, a rule allowing every pair among three actions but forbidding their joint selection cannot be represented by ordinary conflict edges on those same three vertices: all three pair edges would have to be absent. A higher-order constraint or another representation is needed. The current aggregate cost is a soft scoring term, not such a hard hyperedge constraint.
+
 These relaxed objectives are penalized set-selection problems. Calling them simply MWIS would omit the non-additive terms.
 
 ## A property of the score: diminishing marginal returns
@@ -160,3 +164,5 @@ This is the diminishing-returns definition of submodularity on the full candidat
 The function need not be monotone: adding a weight-$0.1$ action to a PRB already used by two PUSCH actions can introduce an aggregate cost of $0.35$, even before pairwise costs. This is a constructed illustration of the formula, not an experimental observation.
 
 The implemented WDR rule uses pressure among remaining candidates, rather than this marginal gain against the selected set. It also omits the aggregate term during selection. Therefore, the score's submodularity supplies an analytical direction for future algorithm design; it does not establish a guarantee for current WDR. The [methods](03_methods.md) explain this distinction operationally.
+
+The standard submodularity background is developed in Francis Bach's [Learning with Submodular Functions: A Convex Optimization Perspective](https://arxiv.org/abs/1111.6453). The argument above is written explicitly for this project's score. [Finite mathematical checks](../reports/mathematical_checks.md) illustrate it on every subset of a six-action example; the general conclusion comes from the derivation.

@@ -1,0 +1,5 @@
+algorithm,label,Hard feasibility,Reward objective,MU2 pairing,Soft interference,Higher-order pressure,Opportunity cost,Slot lifecycle,GPU/matrix shape,domain_fit_mean
+first_fit,First Fit,0.7,0.25,0.2,0.1,0.1,0.1,0.2,0.1,0.21875
+mask_matrix,Mask Matrix,1.0,0.75,0.7,0.25,0.25,0.2,0.35,1.0,0.5625
+greedy_weight,Weight Greedy,0.85,0.95,0.9,0.65,0.6,0.35,0.8,0.55,0.70625
+greedy_wdr,Conflict Graph (WDR),0.9,0.9,0.85,0.9,0.9,1.0,1.0,0.95,0.925

@@ -12,6 +12,7 @@ The experiments ask how candidate-action constraints and selection rules affect 
 | What changes when PRB overlap becomes a cost? | Hard-binary, soft-interference, and higher-order conditions | Report base utility, pair penalty, higher-order penalty, and their net objective separately. Mask Matrix continues to prohibit all PRB overlap. |
 | Does temporal reuse reduce graph construction work? | Full and incremental construction with the same reuse stream | Equality of graph matrices and scheduling metrics; relation evaluations, cache hits, and graph-build time. |
 | What does limited neighbor information change? | Local, centralized, boundary-graph, and PRB-mask schemes | Separate exploratory multi-cell results, measured computation, modeled communication cost, and explicit comparison limitations. |
+| How do workload structure and CPU cost differ? | All available algorithms across twelve retained configurations | Separate abstract operation categories, overlapping direct count views, three CPU replays, and uncalibrated affinity proxies; no GPU timings are inferred. |
 
 The four single-cell heuristics receive the same candidate list in each seed and slot. No model is trained, so there is no train/test split. Presets provide controlled synthetic examples rather than held-out evidence of performance on real radio networks.
 
@@ -26,6 +27,8 @@ The core evaluation uses these existing presets:
 | `toy` | 5 | 12 | 10 | 1 | Small hard-instance exact reference |
 | `default-c` | 20 | 52 | 50 | 3 | Condition comparison and construction reuse |
 | `distributed-c` | 7 cells, 8 users each | 52 per cell | 24 | 2 | Exploratory coordination extension |
+
+The complementary computation suite also includes `default-a` (10 users, 24 PRBs, 30 slots, three seeds), all three Default-C full/incremental reuse comparisons, and the toy incremental exact case. It replays fixed inputs three times for CPU observations and records a separate deterministic profile. [The computation protocol](05_computational_structure.md) defines this suite, its separate provenance, and its timing limitations.
 
 For the single-cell condition comparison, keeping all other settings fixed gives the same candidate streams. For the reuse comparison, both constructors use `candidate_reuse_probability = 0.8`. This is the probability of replacing each newly generated candidate with the previous slot's candidate at the same list position, including its interval, users, channel, weight, and rates. It is not a guaranteed observed cache-hit fraction; even a freshly sampled shape can match a previous one. The initial slot has no cache history.
 
@@ -76,6 +79,7 @@ The distributed preset uses a center cell and a six-cell ring, up to two coordin
 The following distinctions constrain interpretation of this extension:
 
 - The centralized reference uses WDR and is not an exact optimum. Its CSV quality gap is clipped at zero and therefore hides instances where another scheme scores higher; inspect objective differences as well.
+- The cross-cell `hard_conflict_count` increments only in the hard-binary evaluator. Zero values in the recorded higher-order sweep are not an independent test of cross-cell hard feasibility.
 - `local_only` uses WDR, while the mask scheme uses Mask Matrix even at zero budget. A difference between these two rows includes the local solver difference as well as any effect of coordination.
 - The multi-cell evaluator subtracts neighboring-cell PUSCH overlap penalties and a network-wide PRB sharing penalty. It omits within-cell soft penalties, and its pair term omits the MU multiplicity factor used in the global selection model. Consequently, the selection model and reported score are only partly aligned. Its objective cannot be pooled with the single-cell objective.
 - Multi-cell `spatial_reuse` counts PUSCH interval length times the number of served users, divided by cells times PRBs. This differs from the single-cell field's definition. Its higher-order term counts selected PUSCH candidates across all cells on each PRB, including non-neighboring cells.
