@@ -4,7 +4,9 @@
 
 Choosing a high-value transmission can exclude several other useful transmissions. CGWS studies this coupling by representing complete scheduling actions as vertices, resource exclusions as edges, and a schedule as a compatible subset of actions. It is a NumPy research prototype with synthetic wireless inputs and experiments small enough to run on a CPU.
 
-The central question is **when information about competing actions improves a greedy decision enough to justify its computational cost**. The project separates three choices that are easy to conflate: the feasible set, its graph or incidence-matrix representation, and the selection rule applied to it.
+The central question is **when information about competing actions improves a greedy decision enough to justify its computational cost**. A simple example captures the difficulty: one action worth 9 can block three mutually compatible actions worth 5 each. Choosing by reward gives 9; discounting reward by conflict degree gives 15. Change the three rewards to 5, 1, and 1, and the same degree rule loses, scoring 7 against 9. Both cases are [worked through and checked](docs/03_methods.md#a-concrete-success-and-a-counterexample).
+
+That tradeoff motivates the comparison of the feasible set, its graph or incidence-matrix representation, and the rule used to select a schedule.
 
 ## What the project contains
 
@@ -12,10 +14,10 @@ The central question is **when information about competing actions improves a gr
 - Four interpretable heuristics, plus exact maximum-weight independent set (MWIS) on tiny hard-conflict instances.
 - Controlled comparisons of hard exclusions, pairwise penalties, and aggregate reuse costs; candidate-pair caching and multi-cell coordination extend the same model.
 - Mathematical explanations of binary graph–incidence equivalence, greedy tradeoffs, and the limits of conflict-pressure scoring.
-- Complexity and termination analysis, repeated CPU measurements, operation-shape profiles, and an explicit account of what has and has not been tested on hardware.
-- Complete condition/reuse and communication-budget studies, a conditional information-error bound, and the original research directions with their implementation status.
+- Complexity and termination analysis, repeated CPU measurements, and operation profiles for assessing which steps could benefit from GPU parallelism.
+- Condition/reuse and communication-budget studies, a conditional information-error bound, and open questions about richer conflicts and scheduling across slots.
 
-These are modeling, implementation, and empirical comparison contributions. The standard optimization formulations and explanatory derivations do not constitute a new general optimality or approximation theorem.
+The code connects these formulations to executable selection rules and matched experiments. Exact solutions on tiny instances provide a reference; the larger comparisons examine where the heuristics help and where they fail.
 
 ## Representative results
 
@@ -23,9 +25,9 @@ On the recorded hard-constraint experiment (20 users, 52 PRBs, three seeds, 50 s
 
 ![Hard-model quality and solver cost](reports/figures/hard_quality_cost.png)
 
-These are fresh synthetic results with explicit tradeoffs. The [report](reports/README.md) includes the exact toy reference, paired seed results, cache comparison, and exploratory multi-cell extension. The [computation study](reports/computation.md) covers twelve configurations with three CPU repetitions. Nineteen unit tests and separate numerical, mathematical and preservation checks make the evidence reviewable.
+The [report](reports/README.md) includes the exact toy reference, paired seed results, cache comparison, and exploratory multi-cell extension. The cache experiments expose another tradeoff: reusing pair relations saves recomputation, yet bookkeeping can make construction slower under hard exclusions. The [computation study](reports/computation.md) examines twelve configurations with three CPU repetitions.
 
-The [complete coverage map](reports/coverage.md) tracks every baseline requirement and result family. All 59 earlier tables and 23 figures are also preserved in an [annotated historical collection](reports/baseline/README.md), including version gaps and manually assigned scores; these are kept distinct from newly reproduced results.
+The [study index](reports/coverage.md) links the models, experiments, mathematical checks, and open directions. The [earlier experiments](reports/baseline/README.md) contain 59 tables and 23 figures from previous model versions, with notes on their assumptions and manually assigned scores.
 
 ## Research route
 
@@ -47,7 +49,7 @@ flowchart LR
 | [Extensions](docs/06_extensions_and_research_directions.md) | How do caching, finite communication, and information error relate? |
 | [Method comparison](docs/07_representation_and_method_comparison.md) | Which capabilities and tradeoffs belong to each method? |
 | [Results](reports/README.md) | What was observed in the reproducible synthetic experiments? |
-| [Coverage](reports/coverage.md) | Where is every original requirement, result, and proposed direction represented? |
+| [Study index](reports/coverage.md) | Where are the experiment families, mathematical checks, and open questions? |
 | [Experiments](experiments/README.md) | How are those results reproduced? |
 
 ## Run a small example
@@ -68,7 +70,7 @@ python run_experiment.py --preset toy --exact --save --out-dir outputs/toy
 python -m unittest discover -s tests -v
 ```
 
-The synthetic generator supplies all inputs; no private dataset or external service is required. The exact reference is limited to small hard-conflict instances. Larger experiments and figure regeneration are documented in [experiments](experiments/README.md).
+The synthetic generator supplies all inputs. The exact reference is limited to small hard-conflict instances. Larger experiments, result verification, and figure regeneration are documented in [experiments](experiments/README.md).
 
 ## Scope and interpretation
 
@@ -76,9 +78,9 @@ The model uses synthetic rate and correlation proxies. Results describe the chos
 
 Incremental construction caches pair relations while retaining dense matrices. Multi-cell communication and latency use fixed proxy models. Operation counts describe computational structure; this implementation does not measure GPU performance or live network throughput.
 
-Proposed spectral, general hypergraph, cross-slot causal, and learned-solver directions remain visible as future work. Historical Default-A local-search results are retained, but their implementation was not present in the supplied source snapshot.
+Spectral methods, general hypergraph models, cross-slot scheduling, and learned solvers are [open research directions](docs/06_extensions_and_research_directions.md). Earlier Default-A results include a retired local-search variant; the current comparison uses four heuristics.
 
-The internal Python package remains `rrmbg` to preserve working imports. Its main modules are candidate generation (`synthetic.py`), conflict construction (`graph.py`), selection (`algorithms.py`), and evaluation (`metrics.py`). The [data guide](data/README.md) describes the generated quantities and their meaning.
+The Python package is `rrmbg`. Its main modules are candidate generation (`synthetic.py`), conflict construction (`graph.py`), selection (`algorithms.py`), and evaluation (`metrics.py`). The [data guide](data/README.md) describes the generated quantities and their meaning.
 
 ## License
 

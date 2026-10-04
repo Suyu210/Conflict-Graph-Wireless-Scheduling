@@ -1,6 +1,6 @@
-# Evaluation design
+# 4. Evaluation design
 
-The experiments ask how candidate-action constraints and selection rules affect feasible scheduling, objective value, and computation on small synthetic instances. Commands, fixed configurations, and output locations are in the [experiment guide](../experiments/README.md); verified observations and figures belong in the [results report](../reports/README.md).
+The experiments ask how candidate-action constraints and selection rules affect feasibility, objective value, and computation on small synthetic instances. The [experiment guide](../experiments/README.md) gives commands and fixed configurations; the [results report](../reports/README.md) presents the observations and figures.
 
 ## Questions and controls
 
@@ -12,7 +12,7 @@ The experiments ask how candidate-action constraints and selection rules affect 
 | What changes when PRB overlap becomes a cost? | Hard-binary, soft-interference, and higher-order conditions | Report base utility, pair penalty, higher-order penalty, and their net objective separately. Mask Matrix continues to prohibit all PRB overlap. |
 | Does temporal reuse reduce graph construction work? | Full and incremental construction with the same reuse stream | Equality of graph matrices and scheduling metrics; relation evaluations, cache hits, and graph-build time. |
 | What does limited neighbor information change? | Local, centralized, boundary-graph, and PRB-mask schemes | Separate exploratory multi-cell results, measured computation, modeled communication cost, and explicit comparison limitations. |
-| How do workload structure and CPU cost differ? | All available algorithms across twelve retained configurations | Separate abstract operation categories, overlapping direct count views, three CPU replays, and uncalibrated affinity proxies; no GPU timings are inferred. |
+| How do workload structure and CPU cost differ? | All available algorithms across twelve configurations | Abstract operation categories, overlapping direct counters, three CPU replays, and uncalibrated affinity proxies; GPU timings are not available. |
 
 The four single-cell heuristics receive the same candidate list in each seed and slot. No model is trained, so there is no train/test split. Presets provide controlled synthetic examples rather than held-out evidence of performance on real radio networks.
 
@@ -28,7 +28,7 @@ The core evaluation uses these existing presets:
 | `default-c` | 20 | 52 | 50 | 3 | Condition comparison and construction reuse |
 | `distributed-c` | 7 cells, 8 users each | 52 per cell | 24 | 2 | Exploratory coordination extension |
 
-The complementary computation suite also includes `default-a` (10 users, 24 PRBs, 30 slots, three seeds), all three Default-C full/incremental reuse comparisons, and the toy incremental exact case. It replays fixed inputs three times for CPU observations and records a separate deterministic profile. [The computation protocol](05_computational_structure.md) defines this suite, its separate provenance, and its timing limitations.
+The complementary computation suite also includes `default-a` (10 users, 24 PRBs, 30 slots, three seeds), all three Default-C full/incremental reuse comparisons, and the toy incremental exact case. It replays fixed inputs three times for CPU observations and records a separate deterministic profile. [The computation protocol](05_computational_structure.md) defines the suite, records its environment, and explains its timing limitations.
 
 For the single-cell condition comparison, keeping all other settings fixed gives the same candidate streams. For the reuse comparison, both constructors use `candidate_reuse_probability = 0.8`. This is the probability of replacing each newly generated candidate with the previous slot's candidate at the same list position, including its interval, users, channel, weight, and rates. It is not a guaranteed observed cache-hit fraction; even a freshly sampled shape can match a previous one. The initial slot has no cache history.
 
@@ -58,7 +58,7 @@ $$
 | `selected_count`, `selected_mu2` | Counts of selected actions and selected two-user PUSCH actions. |
 | `exact_gap` | Per-instance $\max(0,F^*-F)/F^*$ when a positive exact reference exists; otherwise absent from finite-value summaries. |
 
-Exact MWIS maximizes additive utility under hard edges. It supplies an optimality reference only for the hard-binary objective and only on instances within the candidate-count limit. Report the number of exact rows; silently omitted large instances cannot be treated as exact comparisons.
+Exact MWIS maximizes additive utility under hard edges. It supplies an optimality reference only for the hard-binary objective and only on instances within the candidate-count limit. Exact-reference coverage is reported with the results; larger instances have no exact comparison.
 
 Soft-interference and higher-order conditions use the same pair model. The solvers do not use $H(S)$ in their decisions, so identical streams produce identical selections in these two conditions. Their objective difference measures a post-selection congestion cost; it does not demonstrate optimization of that cost. WDR's pair pressure is also a selection heuristic, not the exact marginal gain of the penalized objective.
 
@@ -86,4 +86,4 @@ The following distinctions constrain interpretation of this extension:
 - `compute_ms` measures the selection procedure in one local Python process, excluding candidate generation, local/global graph construction, boundary-message construction, and evaluation. `coordination_latency_ms` assumes 0.35 ms per effective round; their sum is a partial modeled latency. It is not a measured distributed-system or end-to-end latency.
 - Graph and mask messages are budgeted; the centralized row is an unconstrained reference repeated at every budget. Higher budgets need not improve heuristic solutions monotonically, and a fixed two-round procedure has no demonstrated convergence guarantee.
 
-These runs examine behavior within a fixed synthetic communication-cost model. They do not establish that one communication mechanism is generally superior. The core evidence remains the candidate-action formulation, feasibility checks, condition-specific heuristic comparison, and small hard-instance exact reference.
+Within this fixed communication-cost model, the useful comparison is how objective, visible relations, bytes, and rounds change together. A broader comparison of communication mechanisms would also need a common local solver, an aligned objective, and measured networking costs.

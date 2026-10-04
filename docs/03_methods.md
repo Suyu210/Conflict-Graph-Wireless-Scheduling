@@ -4,7 +4,7 @@
 
 The main algorithms share a finite candidate set, candidate rewards, and a condition-specific hard-conflict matrix. They differ in what information guides the next choice. All are implemented in [algorithms.py](../rrmbg/algorithms.py).
 
-## The comparison separates order, reward, representation, and pressure
+## What guides the next choice?
 
 | Method | Next-choice rule | How feasibility is maintained | Purpose |
 |---|---|---|---|
@@ -154,4 +154,4 @@ The extension also uses a separate scoring model: its final objective subtracts 
 
 The extension is useful for inspecting a particular information/cost tradeoff. It does not currently establish distributed convergence, global hard feasibility under all budgets, or an approximation guarantee for the single-cell objective. Its results should be interpreted within its own [evaluation protocol](04_evaluation.md), separately from the main single-cell comparisons.
 
-The [extension analysis](06_extensions_and_research_directions.md) supplies the complete message-cost equations, update lifecycle, conditional soft-information error bound, and status of the original research directions.
+The [extension analysis](06_extensions_and_research_directions.md) develops the message-cost equations, relation updates, and a conditional error bound for omitted soft information. It also sets out the open questions raised by these experiments.

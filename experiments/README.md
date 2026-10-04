@@ -10,7 +10,7 @@ The committed results were regenerated on **2026-10-04 UTC** using Python 3.14.3
 
 Single-cell seeds are `0, 1, 2` for `default-c` and `0` for `toy`. Each seed generates one fixed user state and a sequence of slots. The slot count is 50 for `default-c` and 10 for `toy`. The distributed preset uses seeds `0, 1` and 24 slots per seed. Algorithm comparisons share the same candidates within each seed and slot.
 
-Sections 1–4 reproduce the core seven-run suite. Section 5 reproduces the complete twelve-configuration computation suite, including auxiliary and all-condition reuse experiments. Historical output preservation and finite mathematical checks have their own verification commands below; see the [coverage map](../reports/coverage.md) for how every original result family is retained.
+Sections 1–4 reproduce the core seven-run suite. Section 5 reproduces the twelve-configuration computation suite, including auxiliary and all-condition reuse experiments. Verification commands below also check the earlier experiment files and finite mathematical examples. The [study index](../reports/coverage.md) lists all experiment families.
 
 ## 1. Small-instance exact reference
 
@@ -49,7 +49,7 @@ python run_experiment.py --distributed-coordination --distributed-preset distrib
 
 Seven cells, eight users per cell, 52 PRBs, two seeds, 24 slots, and five byte budgets (`0, 512, 2048, 8192, 32768`). Four schemes produce 960 raw rows. Centralized and local reference outcomes repeat across budgets; they are not independent new samples. Centralized communication is not capped by the distributed budget.
 
-The command also emits exploratory coordination figures under `outputs/review`. The curated report uses its tables and documents the distinct distributed objective and accounting limitations. See [evaluation](../docs/04_evaluation.md) before interpreting its latency or reference-gap columns.
+The command also emits coordination figures under `outputs/review`. The [coordination report](../reports/coordination.md) uses these tables and explains the distributed objective and communication accounting. See [evaluation](../docs/04_evaluation.md) for the meanings of the latency and reference-gap columns.
 
 ## 5. Complete computation and reuse suite
 
@@ -60,11 +60,11 @@ python experiments/run_compute_review.py --verify --out-dir outputs/computation
 
 This single entry runs twelve distinct configurations: Default-A hard, Default-C's three conditions each with full/no reuse, full/reuse 0.8 and incremental/reuse 0.8, and toy hard exact with full/no reuse or incremental/reuse 0.8. It generates three timing replays per candidate stream plus a separate per-instance operation-profile replay. The recorded public evidence contains 17,580 CPU rows, 5,860 profile rows and 50 combined summaries.
 
-The [computation manifest](../reports/tables/computation/computation_manifest.json) records the processor and protocol along with all source/data fingerprints. Complete [raw/profile/summary tables](../reports/tables/computation) remain separate from the core run's timing observations. No GPU backend is executed. The new Default-A covers the four available heuristics; the earlier `wdr_local_search` record is retained as historical evidence because its implementation is missing from the supplied source.
+The [computation manifest](../reports/tables/computation/computation_manifest.json) records the processor, protocol, and source/data fingerprints. The [raw/profile/summary tables](../reports/tables/computation) are separate from the core run's timing observations. No GPU backend is executed. Default-A compares the four current heuristics. Earlier results include the retired `wdr_local_search` variant, described in the [historical notes](../reports/baseline/README.md#a-retired-comparison-variant).
 
 ## Outputs and independent checks
 
-Each experiment emits `*_raw.csv` and `*_summary.csv`. Raw rows retain the seed, slot, condition, algorithm or scheme, and evaluation metrics. Summary rows are arithmetic means; means of per-slot ratios need not equal ratios of aggregate means. The [committed tables](../reports/tables) contain the seven fresh raw/summary pairs and a table of paired per-seed WDR–Weight Greedy objectives. Temporary logs and additional local figures stay in ignored `outputs/`.
+Each experiment emits `*_raw.csv` and `*_summary.csv`. Raw rows retain the seed, slot, condition, algorithm or scheme, and evaluation metrics. Summary rows are arithmetic means; means of per-slot ratios need not equal ratios of aggregate means. The [committed tables](../reports/tables) contain seven raw/summary pairs and a table of paired per-seed WDR–Weight Greedy objectives. Additional runs write to the ignored `outputs/` directory.
 
 ```bash
 python -m unittest discover -s tests -v

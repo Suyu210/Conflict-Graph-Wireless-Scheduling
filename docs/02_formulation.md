@@ -4,7 +4,7 @@
 
 This document defines the single-cell objective implemented by [graph.py](../rrmbg/graph.py) and [metrics.py](../rrmbg/metrics.py). The optional multi-cell extension has a separate evaluation function and is discussed in [Methods](03_methods.md#optional-multi-cell-extension).
 
-## Logical architecture
+## From resources to a selection problem
 
 ```mermaid
 flowchart TD
@@ -24,7 +24,7 @@ flowchart TD
     K --> L["Check feasibility, objective and computation cost"]
 ```
 
-The graph is a representation of interactions between alternative actions. It is not a map of the physical network. The mathematical object changes when the overlap rule changes; the evaluation must retain that condition label.
+The graph represents interactions between alternative actions, rather than physical network links. Changing the overlap rule changes both the feasible set and the objective, so each experiment specifies its condition.
 
 ## Candidates and decision variables
 
@@ -143,7 +143,7 @@ These relaxed objectives are penalized set-selection problems. Calling them simp
 
 ## A property of the score: diminishing marginal returns
 
-The following is a self-contained application of the standard definition of submodularity, used to explain the implemented objective. It is not a new solver or an approximation guarantee.
+The implemented score has diminishing marginal returns: the marginal value of an additional action can only stay the same or fall as the selected set grows. This follows directly from the nonnegative pair costs and the convex occupancy penalty.
 
 Fix the candidate set and nonnegative penalty parameters. Write $g(k)=[\max(0,k-\tau)]^2$. For $i\notin S$, the change in score on adding $i$ is
 
@@ -161,7 +161,7 @@ $$
 
 This is the diminishing-returns definition of submodularity on the full candidate power set. Restricting the choices to hard-feasible sets is a separate constraint.
 
-The function need not be monotone: adding a weight-$0.1$ action to a PRB already used by two PUSCH actions can introduce an aggregate cost of $0.35$, even before pairwise costs. This is a constructed illustration of the formula, not an experimental observation.
+The function need not be monotone. For example, the formula assigns an additional aggregate cost of $0.35$ when a third PUSCH action uses a PRB at threshold two. If that action has reward $0.1$, the score decreases even before pairwise costs are counted.
 
 The implemented WDR rule uses pressure among remaining candidates, rather than this marginal gain against the selected set. It also omits the aggregate term during selection. Therefore, the score's submodularity supplies an analytical direction for future algorithm design; it does not establish a guarantee for current WDR. The [methods](03_methods.md) explain this distinction operationally.
 

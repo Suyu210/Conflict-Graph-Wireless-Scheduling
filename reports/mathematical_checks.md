@@ -2,7 +2,7 @@
 
 [Formulation](../docs/02_formulation.md) · [Methods](../docs/03_methods.md) · [Information-error analysis](../docs/06_extensions_and_research_directions.md#a-conditional-bound-for-omitted-soft-information) · [Results](README.md)
 
-The public verification script was run successfully on 2026-10-04 UTC with Python 3.14.3 and NumPy 2.5.3; a separate run with NumPy 2.4.4 also passed. These are new, reproducible finite checks of the documented examples and proof premises. They do not claim to reproduce an unavailable earlier temporary verification script. General guarantees rest on the accompanying arguments, not on the number of examples checked.
+These small examples test the distinctions used throughout the project: greedy success versus failure, feasibility versus optimality, and a bounded approximation error versus an unknown one. The verification script passed on 2026-10-04 UTC with Python 3.14.3 and NumPy 2.5.3, and separately with NumPy 2.4.4. The examples check the calculations; the general guarantees rely on the accompanying proofs.
 
 Run from the repository root:
 
@@ -10,11 +10,11 @@ Run from the repository root:
 python experiments/verify_mathematical_examples.py
 ```
 
-The [script](../experiments/verify_mathematical_examples.py) also accepts an absolute path from another working directory. It reads only the public package, writes no files, and prints full results as JSON. Failed checks raise a descriptive error and exit unsuccessfully. The invocation recorded here used a working directory outside the repository to check path independence.
+The [script](../experiments/verify_mathematical_examples.py) also accepts an absolute path from another working directory. It imports the package, writes no files, and prints the results as JSON. A failed check raises an error and exits unsuccessfully.
 
 | Check | Cases examined | Result |
 |---|---:|---|
-| Actual public solvers on the two star examples | 2 instances | WDR improves one instance and loses the other |
+| Implemented solvers on the two star examples | 2 instances | WDR improves one instance and loses the other |
 | Hard Weight Greedy bound against a separate resource optimum | 12 toy instances | All satisfy the instance-specific $1/b$ bound |
 | Diminishing marginal returns on a six-action score | 1,458 comparisons | All pass; 1,082 are strict |
 | Uniform objective error under pair-cost approximation | 64 subsets | All satisfy the stated $\varepsilon$ bound |
@@ -23,7 +23,7 @@ The [script](../experiments/verify_mathematical_examples.py) also accepts an abs
 
 ## Two star examples call the current implementation
 
-The actions are the four intervals in [Methods](../docs/03_methods.md#a-concrete-success-and-a-counterexample): A uses $[0,6)$ and B, C, D use $[0,2)$, $[2,4)$, $[4,6)$. All four use different users in the same slot. The public graph builder produces exactly the three edges A–B, A–C, A–D. The script invokes the public Weight Greedy, Mask Matrix, WDR, and Exact MWIS solvers; it checks feasibility independently through typed user/PRB resource sets.
+The actions are the four intervals in [Methods](../docs/03_methods.md#a-concrete-success-and-a-counterexample): A uses $[0,6)$ and B, C, D use $[0,2)$, $[2,4)$, $[4,6)$. All four use different users in the same slot. The graph builder produces exactly the three edges A–B, A–C, A–D. The script invokes Weight Greedy, Mask Matrix, WDR, and Exact MWIS solvers; it checks feasibility independently through typed user/PRB resource sets.
 
 | Rewards (A, B, C, D) | Weight Greedy | Mask Matrix | WDR | Exact / separate resource optimum |
 |---|---:|---:|---:|---:|
@@ -36,9 +36,9 @@ The graph also distinguishes three terms. The singleton $\{B\}$ is **independent
 
 ## Twelve hard instances check the resource-set bound
 
-The generator uses the `toy` preset's five users and twelve PRBs, with seeds 0, 1, 2 and slots 0–3 from each seed. Each seed initializes one user state and then generates its four slots sequentially, with no candidate reuse. All other toy parameters remain at their public defaults. These explicit settings define this check independently of the main benchmark's toy run.
+The generator uses the `toy` preset's five users and twelve PRBs, with seeds 0, 1, 2 and slots 0–3 from each seed. Each seed initializes one user state and then generates its four slots sequentially, with no candidate reuse. All other toy parameters remain at their default settings. These explicit settings define this check independently of the main benchmark's toy run.
 
-For each instance, the script runs public Weight Greedy and verifies its selection against disjoint typed resource sets. A separate dynamic program enumerates include/skip decisions while tracking occupied user/PRB resources. It uses neither graph adjacency nor the exact solver's weight-bound pruning. Public Exact MWIS is additionally checked against this reference. Floating-point comparisons use absolute tolerance $10^{-9}$ and relative tolerance $10^{-10}$ where equality is expected.
+For each instance, the script runs Weight Greedy and verifies its selection against disjoint typed resource sets. A separate dynamic program enumerates include/skip decisions while tracking occupied user/PRB resources. It uses neither graph adjacency nor the exact solver's weight-bound pruning. Exact MWIS is additionally checked against this reference. Floating-point comparisons use absolute tolerance $10^{-9}$ and relative tolerance $10^{-10}$ where equality is expected.
 
 | Seed | Slot | Candidates | $b=\max_i\lvert Q_i\rvert$ | Greedy reward | Optimum | Greedy / optimum | $1/b$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ All twelve pass; the smallest observed ratio is approximately 0.774483. This is 
 
 ## A six-action rational fixture checks diminishing returns
 
-The following constructed fixture instantiates the score's mathematical form. Its costs are deliberately transparent rational numbers; they are not fitted interference measurements or samples from the channel generator. No public evaluator or marginal-gain implementation is used. Scores of all 64 subsets are calculated directly from their reward, unordered selected pairs, and per-PRB occupancy counts using exact `Fraction` arithmetic.
+The following constructed fixture instantiates the score's mathematical form. Its costs are deliberately transparent rational numbers; they are not fitted interference measurements or samples from the channel generator. The calculation is independent of the scheduling evaluator. Scores of all 64 subsets are calculated directly from their reward, unordered selected pairs, and per-PRB occupancy counts using exact `Fraction` arithmetic.
 
 | Action index | Half-open interval | Reward |
 |---:|---|---:|
@@ -99,7 +99,7 @@ The approximate optimizer satisfies $7/20\le21/10$. In addition, for each of the
 
 These certificates come from exhaustive evaluation of this small constructed problem. They do not supply an error certificate for the implemented distributed WDR heuristic. In particular, omitting hard conflicts can invalidate the common-feasible-family premise altogether.
 
-## A genuinely three-way exclusion needs more than pair edges
+## A three-way exclusion needs more than pair edges
 
 On the same three action vertices, suppose all singletons and pairs are feasible but the full triple is forbidden. Every possible hard edge would forbid a required feasible pair. The only graph that permits all three pairs is therefore the empty graph, which also permits the triple. The script independently enumerates all eight simple graphs on three vertices and checks that none has exactly the seven proper subsets as its independent-set family.
 

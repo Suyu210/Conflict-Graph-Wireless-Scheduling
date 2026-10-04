@@ -1,8 +1,8 @@
 # 6. Dynamic relations, distributed information, and research directions
 
-[Formulation](02_formulation.md) · [Methods](03_methods.md) · [Evaluation](04_evaluation.md) · [Method comparison](07_representation_and_method_comparison.md) · [Coverage index](../reports/coverage.md)
+[Formulation](02_formulation.md) · [Methods](03_methods.md) · [Evaluation](04_evaluation.md) · [Method comparison](07_representation_and_method_comparison.md) · [Experiment index](../reports/coverage.md)
 
-The main study selects actions within a single slot. Two implemented extensions ask how much relational information must be recomputed or exchanged. Further directions concern richer constraints and alternative solvers. This document distinguishes executable components, mathematical analysis, observations, and proposals so that a useful research direction is preserved without being presented as a completed result.
+The main study selects actions within a single slot. Across similar slots, many pair relations repeat. Across neighboring cells, some useful relations are hidden unless they are communicated. The two implemented extensions examine these costs: exact caching reduces recomputation, while limited messages change the information available for selection. Their limitations lead to the research questions at the end of this chapter.
 
 ## Three different meanings of a changing graph
 
@@ -44,7 +44,7 @@ The context key includes condition, penalty parameters, and correlation-array id
 
 With a valid context, exact reuse should produce the same matrices and schedules as full construction. It changes the amount of repeated work, not the mathematical problem. The implementation still visits every pair, performs cache lookups, and allocates dense arrays, so its scan and storage remain quadratic. A heuristic expectation of roughly $p^2$ pair persistence under independent candidate persistence $p$ does not describe every generator or include the initial empty-cache slot.
 
-Measured relation counts and construction timings are reported in the [computation report](../reports/computation.md). Retained earlier outputs are indexed separately in the [baseline archive](../reports/baseline/README.md). Relation-evaluation savings, wall-clock savings, and end-to-end savings are separate observations.
+Measured relation counts and construction timings are in the [computation report](../reports/computation.md), with earlier runs in the [baseline archive](../reports/baseline/README.md). Fewer relation evaluations can save construction time, but cache management has its own cost and the schedule must still be solved.
 
 ## Multi-cell coupling as a block-structured problem
 
@@ -198,14 +198,14 @@ A proposed temporal model could attach time to vertices and add cross-layer cons
 
 A graph neural network or other learned policy could propose priorities or candidate selections, followed by hard-feasibility verification or repair. That proposal requires training data or a learning objective, matched nonlearned baselines, out-of-distribution graph tests, total inference/repair time, and objective-aligned evaluation. No trained GNN, pointer network, accelerator kernel, or neuromorphic implementation is included. Existing matrix operations and workload proxies establish an implementation shape, not inference quality or hardware speed.
 
-The dependency between these directions is concrete: first keep the feasible set and objective consistent, then improve or analyze selection, then quantify the cost of incomplete information or a different execution backend. The existing standard proofs remain in [Formulation](02_formulation.md) and [Methods](03_methods.md); retained numerical evidence and its provenance are in the [coverage index](../reports/coverage.md).
+The most immediate algorithmic gap is the aggregate penalty: it changes the reported score without changing the selected schedule. A solver using that penalty would provide a direct test before adding larger MU groups, temporal constraints, or learned policies. The [formulation](02_formulation.md) gives its marginal cost, the [methods](03_methods.md) give useful baseline guarantees and counterexamples, and the [experiment index](../reports/coverage.md) lists the available comparisons.
 
 ## Three focused mathematical questions
 
-The broader directions can be narrowed to three original open questions, each tied to a concrete gap in the current study.
+Three questions follow from the current experiments and analysis.
 
 1. **Which local structure makes a selection rule effective?** Candidate resource-set size $b$ supports the strict Weight Greedy charging bound, but WDR also depends on neighborhood structure and reward distribution. The maximum number of mutually compatible actions inside a candidate's neighborhood measures something degree alone misses. One can vary that structure and the blocked rewards on small resource-realizable instances, compare with exact optima, and seek sufficient conditions explaining the two star examples. The objective is a conditional mechanism or bound, not a presumed guarantee on arbitrary graphs.
 2. **How can soft and aggregate costs enter selection itself?** Use the complete marginal objective while preserving hard feasibility, and determine which nonnegativity, monotonicity or structural assumptions are necessary. Compare such a rule with current active-pressure WDR on matched candidates and include its additional computation cost. The existing diminishing-returns derivation is a starting point, not an already implemented algorithm.
 3. **How should limited relation information be allocated?** With reliable hard constraints and a common score, choose which weighted soft relations to maintain or communicate so as to control $\varepsilon$. Analyze that approximation separately from solver error $\delta$, relation-maintenance cost, payload size and rounds. Exact caching studies reusable information over time; truncated communication studies visible information across cells. The current conditional bound explains their connection without claiming a bound for the mismatched distributed prototype.
 
-These remain open research questions. The present public deliverable preserves their motivation, mathematical objects, and available evidence; it does not report their proposed solutions as completed work.
+These questions remain open. Each would require its own solver or information-allocation rule, matched experiments, and analysis of the assumptions under which it works.

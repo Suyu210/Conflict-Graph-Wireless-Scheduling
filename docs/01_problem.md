@@ -56,8 +56,8 @@ The inputs are [generated synthetically](../data/README.md). User feature vector
 
 The model treats every pair of actions sharing a user as incompatible, including that user's control and data actions. This is an explicit simplifying assumption. In relaxed conditions, PRB overlap involving different-user control actions is allowed with zero pairwise penalty. That permissive rule must be considered when interpreting apparent improvements over strict exclusion.
 
-The project implements candidate generation, condition-specific relation construction, interpretable heuristics, a small-instance hard-objective reference, and reproducible evaluation. The mathematical explanations in these documents identify standard combinatorial structures and derive properties of the implemented score. They are explanatory analysis, rather than claims of a new approximation theorem.
+Candidate generation fixes the available choices; relation construction fixes which choices can coexist; the heuristic decides which opportunities to give up. Small hard instances can be checked against exact MWIS. The analysis uses standard set-packing, graph, and submodular arguments to explain these choices and their limits.
 
-Results establish behavior within this model and the tested configurations. The throughput field is a synthetic rate sum, fairness is an outcome statistic, and CPU timing measures this implementation. The model does not establish physical-layer feasibility, end-to-end wireless throughput, long-term service fairness, or GPU acceleration.
+Results describe this model and the tested configurations. The throughput field is a synthetic rate sum, fairness is measured within each slot, and timings come from the CPU implementation. Physical-layer feasibility, delivered throughput, long-term service fairness, and GPU performance require separate experiments.
 
-Continue with the [mathematical formulation](02_formulation.md), then the [algorithm comparisons](03_methods.md). Observed results belong in the [report](../reports/README.md), with the protocol in [evaluation](04_evaluation.md).
+The [formulation](02_formulation.md) defines the constraints and score. The [methods](03_methods.md) explain how each rule selects a schedule, and the [results](../reports/README.md) show the resulting tradeoffs under the [evaluation protocol](04_evaluation.md).

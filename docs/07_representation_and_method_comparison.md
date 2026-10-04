@@ -1,8 +1,8 @@
 # 7. Comparing representations and methods
 
-[Problem](01_problem.md) · [Formulation](02_formulation.md) · [Methods](03_methods.md) · [Extensions](06_extensions_and_research_directions.md) · [Results and coverage](../reports/coverage.md)
+[Problem](01_problem.md) · [Formulation](02_formulation.md) · [Methods](03_methods.md) · [Extensions](06_extensions_and_research_directions.md) · [Experiment index](../reports/coverage.md)
 
-A complete comparison must explain the wireless decision represented, the mathematical rule used, the resulting schedule, and the computation needed to obtain it. This document preserves those comparison dimensions while separating experimental measurements, operation-count proxies, mathematical properties, and qualitative judgments.
+Weight Greedy and Mask Matrix produce the same strict schedule, despite using different representations. WDR changes that schedule by ranking actions differently. In relaxed conditions, the feasible sets change as well. These distinctions matter when comparing quality, runtime, hardware fit, and coordination cost.
 
 ## Why a matrix baseline and a graph heuristic both belong here
 
@@ -47,17 +47,17 @@ The comparison can therefore answer whether two implementations of strict exclus
 
 ## Seven groups of comparison dimensions
 
-| Group | Questions retained in the comparison | Evidence and interpretation |
+| Group | Questions | Evidence and interpretation |
 |---|---|---|
 | A. Problem-domain fit | Are control/data alternatives, MU2 actions, and contiguous intervals represented? Are feasibility and value separate? | Inspect candidate fields, filtering, relation rules, and concrete selected schedules |
 | B. Mathematical structure | What feasible family and objective are used? Does the rule use topology or exact search? Which extensions are only proposed? | Equations, source correspondence, proofs, counterexamples, and the [extension status table](06_extensions_and_research_directions.md#five-research-directions-and-their-present-status) |
 | C. Experimental performance | What are objective, rate proxy, utilization, fairness, MU2 count, conflicts, runtime, and toy exact gaps? | Matched seed-slot inputs and condition-specific result tables; no universal ranking from one metric |
 | D. Compute shape and hardware fit | Which scalar, vector, matrix, reduction, and mask operations occur? What is actually timed? | Explicit operation-count model and CPU timing; hardware affinity is a proxy, not measured GPU performance |
 | E. Slot-update scalability | How many relations are evaluated or reused? Is the result unchanged? What happens to construction time? | Full/incremental matrix and schedule equality plus separate pair counts and timing |
-| F. Multidimensional summary | Which tradeoffs are visible after normalization? Which axes are judgment calls? | Preserve normalization formulas and manual-score provenance; use reasoned comparisons rather than interpret composite scores as experimental proof |
+| F. Multidimensional summary | Which tradeoffs are visible after normalization? Which axes are judgment calls? | State normalization formulas and manual-score assumptions; a composite rank depends on both |
 | G. Distributed coordination | What quality remains under byte and round budgets? How much information is visible? What latency is modeled? | Separate multi-cell score, payload and message estimates, round counts, local-solver controls, and centralized-heuristic qualification |
 
-The [evaluation design](04_evaluation.md) defines the metrics and controls. Detailed computation and coordination evidence are in [Computation](../reports/computation.md) and [Coordination](../reports/coordination.md). The [baseline archive](../reports/baseline/README.md) preserves the earlier comparison products with their original values and figure identities.
+The [evaluation design](04_evaluation.md) defines the metrics and controls. Detailed results are in [Computation](../reports/computation.md) and [Coordination](../reports/coordination.md). The [baseline archive](../reports/baseline/README.md) contains the earlier tables and figures.
 
 ## A reasoned capability matrix
 
@@ -89,9 +89,9 @@ The experiment first generates user state and candidate actions, constructs the 
 
 For example, WDR's matrix reductions can have a high matrix-operation share while also performing more work than Weight Greedy. Both statements may be true. A larger matrix share is useful implementation information, without implying a shorter execution time on a GPU or CPU. The exact cost model is documented in the [computation report](../reports/computation.md).
 
-## Reading the retained multidimensional figures
+## Reading the multidimensional figures
 
-The baseline includes condition-quality plots, reward/penalty decompositions, computation/scalability figures, a normalized heatmap, a Pareto-style view, a radar profile, domain-fit graphics, mathematical diagrams, and distributed budget figures. Their purposes differ. The [baseline archive](../reports/baseline/README.md) retains the original products and annotations; the [coverage index](../reports/coverage.md) maps them to the current reading route.
+The [baseline archive](../reports/baseline/README.md) includes condition-quality plots, reward/penalty decompositions, computation/scalability figures, a normalized heatmap, a Pareto-style view, a radar profile, domain-fit graphics, mathematical diagrams, and distributed budget figures. The [experiment index](../reports/coverage.md) links these comparisons to their methods and results. The heatmap and radar combine measurements with assigned scores, so their construction needs particular care.
 
 ### Normalized numerical columns
 
@@ -103,7 +103,7 @@ Thus normalized rows depend on the chosen methods, scenarios, scaling rules, and
 
 ### Manually assigned design scores
 
-The earlier heatmap/radar also used three fixed judgment columns: topology awareness, interference expressiveness, and incremental lifecycle. The original values are retained in the baseline; they were assigned as follows:
+The earlier heatmap/radar also used three fixed judgment columns: topology awareness, interference expressiveness, and incremental lifecycle. The assigned values were:
 
 | Method | Topology awareness | Interference expressiveness | Incremental lifecycle |
 |---|---:|---:|---:|
@@ -112,11 +112,11 @@ The earlier heatmap/radar also used three fixed judgment columns: topology aware
 | Weight Greedy | 0.65 | 0.70 | 0.80 |
 | WDR | 1.00 | 0.95 | 1.00 |
 
-These are **historical manual ratings**, not measurements or probabilities. The legacy `overall_score` combined 75% of the mean of the eight numerical/proxy columns with 25% of the mean of these three ratings. The weights were design choices. A resulting high aggregate rank therefore partly reflects the assigned judgments.
+These are **manual ratings**, not measurements or probabilities. The `overall_score` combined 75% of the mean of the eight numerical/proxy columns with 25% of the mean of these three ratings. The weights were design choices. A resulting high aggregate rank therefore partly reflects the assigned judgments.
 
-A second retained domain-fit rubric assigned eight scores per method: hard feasibility, reward objective, MU2 pairing, soft interference, higher-order pressure, opportunity cost, slot lifecycle, and GPU/matrix shape. Its mean, heatmap intensities, and problem-to-scheme line thicknesses were also hand-scored illustration. They are not test pass rates, accuracy values, or observed performance.
+A second domain-fit rubric assigned eight scores per method: hard feasibility, reward objective, MU2 pairing, soft interference, higher-order pressure, opportunity cost, slot lifecycle, and GPU/matrix shape. Its mean, heatmap intensities, and problem-to-scheme line thicknesses were also hand-scored illustrations. They are not test pass rates, accuracy values, or observed performance.
 
-Several labels need the implementation qualifications shown above: current WDR does not include higher-order cost in its decision, caching is a model-construction facility, and incidence matrices can encode richer models than this strict baseline. The reasoned capability matrix supplies the current comparison of what the code actually does. The old ratings remain available as earlier interpretive artifacts, with their evidence status visible.
+Several labels overstate what the implementation supports: WDR does not include higher-order cost in its decision, caching belongs to model construction, and incidence matrices can encode richer models than this strict baseline. For those questions, the capability matrix above is more informative than the assigned ratings. The earlier figures remain useful for inspecting how a composite ranking was constructed, provided the ratings are read as judgments.
 
 ## Which conclusions each comparison permits
 
@@ -129,4 +129,4 @@ Several labels need the implementation qualifications shown above: current WDR d
 | A boundary scheme scores near centralized WDR | A limited-information heuristic approaches that particular reference | Proximity to global optimum, convergence, or real networking performance |
 | A matrix-heavy operation profile has a high affinity score | The chosen counting rubric labels the work as matrix-heavy | Tensor Core use, GPU utilization, or measured acceleration |
 
-The resulting research comparison preserves all seven dimensions while keeping their evidentiary roles distinct. Exact definitions and equations are in [Formulation](02_formulation.md), selection details and counterexamples in [Methods](03_methods.md), and incomplete-information analysis and future directions in [Extensions](06_extensions_and_research_directions.md).
+The central comparison is between decision rules under stated constraints. [Formulation](02_formulation.md) defines those constraints and objectives; [Methods](03_methods.md) explains the selection rules and counterexamples; [Extensions](06_extensions_and_research_directions.md) examines reuse and incomplete information.

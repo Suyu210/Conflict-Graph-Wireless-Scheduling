@@ -1,8 +1,8 @@
 """Recheck finite examples behind the mathematical discussion.
 
 Run from any directory: python /path/to/CGWS/experiments/verify_mathematical_examples.py
-Only this public checkout is imported. No files are written. Finite checks support
-the examples; the general statements still depend on the proofs in docs/02,03,06.
+The checks read the local implementation and write no files. They verify the
+examples; the general statements depend on the proofs in docs/02,03,06.
 """
 
 from __future__ import annotations
@@ -263,7 +263,7 @@ def main() -> None:
         "status": "PASS",
         "python_version": sys.version.split()[0],
         "numpy_version": np.__version__,
-        "scope": "Fresh finite mathematical examples; no original-directory access",
+        "scope": "Finite checks of greedy examples, set-function properties, and conditional error bounds",
         "stars": check_stars(),
         "toy_weight_greedy_bound": check_weight_greedy_bound(),
         "set_function": check_set_function(),

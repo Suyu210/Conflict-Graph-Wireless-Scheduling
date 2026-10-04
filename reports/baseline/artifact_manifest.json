@@ -1,6 +1,6 @@
 {
   "imported_utc": "2026-10-04T04:58:45.113122+00:00",
-  "scope": "Every generated CSV and PNG in the supplied baseline output snapshot. Private working documents and Git history are excluded.",
+  "scope": "Tables and figures from earlier scheduling, computation, and coordination experiments.",
   "source_count": 82,
   "unique_public_files": 76,
   "public_hash_normalization": "CSV CRLF-to-LF; PNG unchanged",
@@ -11,7 +11,7 @@
       "source_sha256": "8b14494a77368680535039b0f4019a2976f840883fc79aa4d2830931e3d4da28",
       "public_sha256": "56caeca670c8673f86af6646be78fe6ccfaa082d6e6dfa97b701dfb9cfb97874",
       "duplicate_content": false,
-      "interpretation": "Analytical operation estimates plus local CPU timing where present; no GPU execution. Includes wdr_local_search, whose implementation is absent from the supplied source snapshot.",
+      "interpretation": "Analytical operation estimates plus local CPU timing where present; no GPU execution. Includes the retired hard-objective wdr_local_search variant; the current suite compares four heuristics.",
       "columns": [
         "algorithm",
         "scalar_ops",
@@ -37,7 +37,7 @@
       "source_sha256": "e4045255037cdffee4ab76e60ae9d36f8b3ca1acfccb5b32f6ece0c398ab6c47",
       "public_sha256": "2c97e7e8b6cb8f68d2ec4562fc133669c9eb527529873845ad7da4757b06021e",
       "duplicate_content": false,
-      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment. Includes wdr_local_search, whose implementation is absent from the supplied source snapshot.",
+      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment. Includes the retired hard-objective wdr_local_search variant; the current suite compares four heuristics.",
       "columns": [
         "preset",
         "seed",
@@ -84,7 +84,7 @@
       "source_sha256": "4b0d1d51e35ba94c24a75c5c72e2b736b8bd5346722faa416017c72ffb199c46",
       "public_sha256": "803360db609d7ff5ffbd635ee834c167cdb9b2fdec9a762c206141db83873550",
       "duplicate_content": false,
-      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment. Includes wdr_local_search, whose implementation is absent from the supplied source snapshot.",
+      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment. Includes the retired hard-objective wdr_local_search variant; the current suite compares four heuristics.",
       "columns": [
         "algorithm",
         "num_candidates",
@@ -111,7 +111,7 @@
       "source_sha256": "083da697d6b4d03df1438f8b78ce596993a90425623c1db6428b24740d9925e6",
       "public_sha256": "083da697d6b4d03df1438f8b78ce596993a90425623c1db6428b24740d9925e6",
       "duplicate_content": false,
-      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment."
+      "interpretation": "Earlier image does not match default-a_summary.csv (WDR objective near 60 versus 39.038254); its generating run is unrecorded. Use the table for the numerical Default-A comparison."
     },
     {
       "source_artifact": "default-c-hard_binary-reuse0.8-incremental_comprehensive_comparison.csv",
@@ -1568,7 +1568,7 @@
       "source_sha256": "764bab8208dea7d8db34a410ac1e70494dffbe713ddee23a18aeafb71354353d",
       "public_sha256": "764bab8208dea7d8db34a410ac1e70494dffbe713ddee23a18aeafb71354353d",
       "duplicate_content": false,
-      "interpretation": "Mixed normalized measurements and assigned design scores; historical illustration, not validated ranking."
+      "interpretation": "Visualization of default-c_multidim_scores.csv: reuse-0.8 results mixed with assigned design scores, not a validated algorithm ranking."
     },
     {
       "source_artifact": "default-c_academic_pareto.png",
@@ -1576,7 +1576,7 @@
       "source_sha256": "c67200ae06dc216c29396f528e665b50513bafc2159d38855d7fb8aae7986598",
       "public_sha256": "c67200ae06dc216c29396f528e665b50513bafc2159d38855d7fb8aae7986598",
       "duplicate_content": false,
-      "interpretation": "Historical objective/runtime comparison with an uncalibrated operation-shape proxy; no GPU benchmark."
+      "interpretation": "Reuse-0.8 results: objective versus an uncalibrated affinity proxy, and assigned topology score versus normalized relaxed-condition score. No runtime axis or GPU benchmark."
     },
     {
       "source_artifact": "default-c_comprehensive_comparison.csv",
@@ -1649,7 +1649,7 @@
       "source_sha256": "4a7eb4a30fb8d5201e010da306a4e62864305cf242dc66696a4e60dbd1ad8162",
       "public_sha256": "4a7eb4a30fb8d5201e010da306a4e62864305cf242dc66696a4e60dbd1ad8162",
       "duplicate_content": false,
-      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment."
+      "interpretation": "Synthetic objectives and outcomes for the three reuse-0.8 conditions; compare with the corresponding reuse-0.8 summary tables."
     },
     {
       "source_artifact": "default-c_conflict_graph_advantage_radar.png",
@@ -1657,7 +1657,7 @@
       "source_sha256": "0722fc32efcc67537f4e6a85aa31a7d8363e657e60429819237ed40eb271692f",
       "public_sha256": "0722fc32efcc67537f4e6a85aa31a7d8363e657e60429819237ed40eb271692f",
       "duplicate_content": false,
-      "interpretation": "Mixed normalized measurements and assigned design scores; historical illustration, not validated ranking."
+      "interpretation": "Selected columns of default-c_multidim_scores.csv: normalized reuse-0.8 results mixed with assigned design scores, not a validated algorithm ranking."
     },
     {
       "source_artifact": "default-c_math_common_substrate.png",
@@ -1689,7 +1689,7 @@
       "source_sha256": "4cb83554b1cdf4f99571755ab39deb2a0f1886d2e6a277ea473d80458cfdbd7f",
       "public_sha256": "9c2ce84055ff398cf156ef103fcf4245f9bbe2ae89ad673d7ec73ad9797cabaf",
       "duplicate_content": false,
-      "interpretation": "Mixed normalized measurements and assigned design scores; historical illustration, not validated ranking.",
+      "interpretation": "Reuse-0.8 results mixed with assigned design scores; normalized across methods and averaged across conditions, not a validated algorithm ranking.",
       "columns": [
         "algorithm",
         "label",
@@ -1811,7 +1811,7 @@
       "source_sha256": "b62ebe67896167bd71210c4f329b4076c45115d4891c379ca74237568abf16d8",
       "public_sha256": "b62ebe67896167bd71210c4f329b4076c45115d4891c379ca74237568abf16d8",
       "duplicate_content": false,
-      "interpretation": "Historical synthetic scheduling result; runtime belongs to an undocumented earlier environment."
+      "interpretation": "Reward and penalty decomposition for the reuse-0.8 pairwise and aggregate conditions."
     },
     {
       "source_artifact": "default-c_slot0_conflict_matrix.png",

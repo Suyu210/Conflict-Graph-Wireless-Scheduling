@@ -102,8 +102,8 @@ def tradeoff():
     ax.set_xlim(0,.45);ax.set_ylim(0,80)
     ax.set_xlabel('Observed mean solver CPU time (ms / slot; lower is better)')
     ax.set_ylabel('Weighted objective (higher is better)');tidy(ax)
-    save(fig,'quality_cost_tradeoff.png','Quality and CPU cost remain separate outcomes',
-         'Hard Default-C | 150 instances per method | no composite capability score',
+    save(fig,'quality_cost_tradeoff.png','Objective versus solver CPU time',
+         'Hard Default-C | 150 instances per method | means over matched instances',
          'One local timing execution; no confidence intervals or universal frontier. Graph construction is excluded.',top=.85,bottom=.14)
 
 def toy_illustrations():
@@ -203,7 +203,7 @@ def computation():
     ax.set_xticks(range(3),['Toy: 5 users / 12 PRBs','Default-A: 10 / 24','Default-C: 20 / 52'])
     ax.set_ylabel('mean solver CPU ms / slot');ax.legend(ncol=4,frameon=False,loc='upper left');tidy(ax)
     save(fig,'cpu_configured_sizes.png','CPU observations at three configured sizes',
-         'Hard conditions, full construction | 3 repetitions | four retained heuristics',
+         'Hard conditions, full construction | 3 repetitions | four heuristics',
          'Candidate counts and graph structure change together. These points are not an empirical asymptotic scaling law.',top=.85,bottom=.14)
 
 def main():

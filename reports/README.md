@@ -1,8 +1,8 @@
 # Results and interpretation
 
-These results were regenerated on **2026-10-04 UTC** from the implementation in this repository. All inputs are synthetic. [Commands and environment](../experiments/README.md), [source/table fingerprints](../experiments/run_manifest.json), and the [evaluation design](../docs/04_evaluation.md) make the conditions explicit. The tables below are means over matched seed–slot instances, not general performance guarantees.
+These experiments were run on **2026-10-04 UTC** using the implementation in this repository. All inputs are synthetic. [Commands and environment](../experiments/README.md), [source/table fingerprints](../experiments/run_manifest.json), and the [evaluation design](../docs/04_evaluation.md) make the conditions explicit. The tables below are means over matched seed–slot instances, not general performance guarantees.
 
-This page presents the core scheduling results. The complete study also includes [CPU and computation](computation.md), [all communication budgets](coordination.md), [finite mathematical checks](mathematical_checks.md), and the [requirement/result coverage map](coverage.md). The [earlier-results collection](baseline/README.md) preserves every historical table and figure with provenance qualifications.
+This page presents the core scheduling results. The complete study also includes [CPU and computation](computation.md), [all communication budgets](coordination.md), [finite mathematical checks](mathematical_checks.md), and the [study index](coverage.md). The [earlier experiments](baseline/README.md) document previous model versions.
 
 ## Hard exclusions: a quality–cost tradeoff
 
@@ -42,7 +42,7 @@ Sources: [hard](tables/default-c-hard_binary_summary.csv), [pairwise](tables/def
 
 The increase relative to Mask Matrix under relaxed conditions includes a larger feasible set. It cannot be attributed solely to WDR's pressure rule. Within the same relaxed model, WDR's mean advantage over Weight Greedy is **2.08%** with pairwise penalties and **0.61%** with the aggregate penalty.
 
-The aggregate condition is also a useful negative finding. All methods use the same selection rules and pair models as in the pairwise condition. WDR incurs an average aggregate penalty of 4.534, versus 3.150 for Weight Greedy. Its pressure rule does not account for that marginal cost, so its objective advantage narrows after scoring. For seed 0, its aggregate-condition mean objective is **0.309 lower** than Weight Greedy's. The other two seed means are higher by 0.752 and 1.206. [Paired seed results](tables/paired_seed_objectives.csv) retain this variation rather than concealing it in one mean. Three seeds support a descriptive comparison, not a statistical generalization.
+The aggregate condition is also a useful negative finding. All methods use the same selection rules and pair models as in the pairwise condition. WDR incurs an average aggregate penalty of 4.534, versus 3.150 for Weight Greedy. Its pressure rule does not account for that marginal cost, so its objective advantage narrows after scoring. For seed 0, its aggregate-condition mean objective is **0.309 lower** than Weight Greedy's. The other two seed means are higher by 0.752 and 1.206. The [paired seed results](tables/paired_seed_objectives.csv) show how the difference varies across the three seeds. Three seeds support a descriptive comparison, not a statistical generalization.
 
 First Fit yields zero data throughput in both relaxed conditions. The code considers all control actions first; those actions can overlap in PRBs without a penalty and then exclude each user's data alternatives. This exposes the consequences of the implemented ordering and permissive control-overlap assumption. It is not a statement about all First Fit schedulers or a validated wireless control policy.
 
@@ -50,7 +50,7 @@ First Fit yields zero data throughput in both relaxed conditions. The code consi
 
 ![All scheduling outcome dimensions](figures/scheduling_dimensions.png)
 
-This view retains throughput, utilization, spatial reuse, fairness, MU2 selection and penalties alongside the objective. In the hard condition, WDR selects 5.260 MU2 actions per slot on average, versus 5.553 for Weight Greedy/Mask Matrix and 0.087 for First Fit. Pairing count is one property of the chosen schedule, not a standalone measure of pair quality.
+The panels compare throughput, utilization, spatial reuse, fairness, MU2 selection and penalties alongside the objective. In the hard condition, WDR selects 5.260 MU2 actions per slot on average, versus 5.553 for Weight Greedy/Mask Matrix and 0.087 for First Fit. Pairing count is one property of the chosen schedule, not a standalone measure of pair quality.
 
 For the aggregate condition, the objective decomposes as follows:
 
@@ -61,7 +61,7 @@ For the aggregate condition, the objective decomposes as follows:
 | Mask Matrix | 68.385 | 0 | 0 | 68.385 |
 | WDR | 97.722 | 2.897 | 4.534 | 90.291 |
 
-The pairwise condition has the same base reward and pair cost, with the aggregate term set to zero. In the hard condition, base reward equals net objective. Thus all three conditions retain a complete reward/cost accounting without mixing unlike terms into a capability score.
+The pairwise condition has the same base reward and pair cost, with the aggregate term set to zero. In the hard condition, base reward equals net objective. The decomposition shows how much of the additional reward survives the interference penalties.
 
 ## Tiny instances: an exact reference
 
@@ -77,7 +77,7 @@ The toy run has five users, 12 PRBs, one seed, ten slots, and 21 candidates per 
 
 Source: [toy summary](tables/toy_summary.csv) and [raw rows](tables/toy_raw.csv). All 50 rows have zero hard conflicts. The gap averages each slot's relative deficit; it is not computed by dividing the difference between the displayed means. The small observed WDR gap does not extend an exact guarantee to larger instances or to penalized objectives.
 
-The following pair shows the actual seed-0, slot-0 hard toy graph and the WDR-selected intervals. Candidate IDs connect the matrix to the schedule. User labels make MU2 actions visible. The examples are reproducible through the expanded figure script.
+The following pair shows the actual seed-0, slot-0 hard toy graph and the WDR-selected intervals. Candidate IDs connect the matrix to the schedule. User labels make MU2 actions visible. Both examples can be regenerated with the [figure script](../experiments/build_full_review_figures.py).
 
 ![Toy candidate conflicts](figures/toy_slot0_conflict_matrix.png)
 
@@ -98,7 +98,7 @@ Sources: [full](tables/default-c-higher_order-reuse0.8_summary.csv) and [cached]
 
 Recomputed relations fall by about **62.1%**; observed construction time falls by about **21.7%** in this execution. Dense traversal, allocation, cache lookup, and matrix filling remain. The measured reduction is therefore neither a linear-time complexity result nor a hardware-independent speedup. Cached soft relations also rely on an unchanged correlation context; the recorded generator holds that context fixed within each seed.
 
-The separate [full computation study](computation.md#full-and-cached-construction-under-every-condition) restores all three conditions with three timing repetitions. It also retains the hard-condition slowdown observed in that execution, rather than extrapolating this aggregate-condition improvement.
+The separate [computation study](computation.md#full-and-cached-construction-under-every-condition) compares all three conditions with three timing repetitions. Caching was slower in the hard condition in that execution, where recomputing a relation is cheaper.
 
 ## Exploratory extension: multi-cell coordination
 
@@ -121,6 +121,6 @@ The [complete coordination report](coordination.md) presents all five budgets, i
 
 The most direct algorithmic question is whether a selection rule based on actual penalized marginal gain can improve the quality–cost tradeoff. A fair distributed comparison would first align selection and evaluation objectives, local solvers, and communication accounting. Broader seeds, alternative candidate generators, controlled timing trials, and physical-layer validation would be needed before moving beyond the present synthetic conclusions.
 
-The original [three focused mathematical questions](../docs/06_extensions_and_research_directions.md#three-focused-mathematical-questions) also retain local resource/neighborhood structure as a route to explaining WDR's success and failure, and weighted information loss as a connection between relation maintenance and communication.
+The [three mathematical questions](../docs/06_extensions_and_research_directions.md#three-focused-mathematical-questions) connect these experiments to local resource structure, objective-aligned selection, and the cost of omitting interference information.
 
-Nineteen tests check model and implementation behavior. A separate [evidence verifier](../experiments/verify_results.py) checks the committed numerical tables and their source fingerprints. These checks support reproducibility and internal consistency; they do not establish external validity.
+Twenty tests check model and implementation behavior, including rejection of invalid archive metadata under both normal and optimized Python execution. A separate [evidence verifier](../experiments/verify_results.py) checks the committed numerical tables and their source fingerprints. These checks support reproducibility and internal consistency; they do not establish external validity.

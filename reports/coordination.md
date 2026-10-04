@@ -1,6 +1,6 @@
-# Multi-cell coordination: the complete budget response
+# Multi-cell coordination under a byte budget
 
-The extension asks what a cell gains by seeing only part of its neighbors' decisions. It compares local WDR, a centralized WDR reference, boundary-graph price feedback, and occupancy-mask coordination. [Mathematics and message definitions](../docs/06_extensions_and_research_directions.md) explain their different information and update rules. The [evaluation caveats](../docs/04_evaluation.md#exploratory-multi-cell-extension) are part of this result.
+The extension asks what a cell gains by seeing only part of its neighbors' decisions. It compares local WDR, a centralized WDR reference, boundary-graph price feedback, and occupancy-mask coordination. [Mathematics and message definitions](../docs/06_extensions_and_research_directions.md) explain their different information and update rules. The [evaluation design](../docs/04_evaluation.md#exploratory-multi-cell-extension) describes the scoring and timing assumptions.
 
 The recorded run covers **all five budgets**, four schemes, two seeds and 24 slots: 960 raw rows. The recorded cross-cell hard-conflict counter is zero, but that counter only increments in the `hard_binary` branch: its zero value in this higher-order run does not independently verify cross-cell hard feasibility. Sources: [full summary](tables/distributed-c_distributed_summary.csv), [per-instance rows](tables/distributed-c_distributed_raw.csv), and [execution manifest](../experiments/run_manifest.json).
 
@@ -16,7 +16,7 @@ The local objective is 231.549 and the uncapped central reference is 235.472 at 
 
 ![Full budget response](figures/coordination_budget_response.png)
 
-At 2,048 bytes the graph method's mean objective is **0.376 below local WDR**. At 8,192 it is 3.312 above local, and at 32,768 its 237.391 objective is **1.919 above the central heuristic**. This is possible because central WDR is not an optimum or an upper bound. The original clipped `quality_gap_to_centralized` field hides negative gaps; use signed objective differences when assessing these cases.
+At 2,048 bytes the graph method's mean objective is **0.376 below local WDR**. At 8,192 it is 3.312 above local, and at 32,768 its 237.391 objective is **1.919 above the central heuristic**. This is possible because central WDR is not an optimum or an upper bound. The clipped `quality_gap_to_centralized` field hides negative gaps; use signed objective differences when assessing these cases.
 
 The mask objective is unchanged even when messages become available. With two synchronous rounds, occupancy-based reselection may revisit a previous selection; the recorded equality alone does not prove a general period-two cycle. At zero budget, its difference from local WDR already includes a different local solver. Therefore the graph–mask objective gap cannot be attributed entirely to richer communication.
 
@@ -34,7 +34,7 @@ At 2,048 bytes, graph exports average 48 vertices and 9.125 relations with 24 me
 
 The scoring omits within-cell soft penalties, differs from selection pressure in its MU factor, and applies the aggregate sharing cost across all cells, including non-neighbors. These are present prototype limitations. A matched-objective experiment, aligned local solvers, real serialization, and measured communication would be required to isolate a general coordination advantage.
 
-## Retained efficiency and reference-gap fields
+## Derived efficiency and reference-gap fields
 
 For each instance, let $F$ be the scheme's score, $F_L$ its local-WDR reference, $F_C$ its central-WDR reference, $B$ modeled bytes, and $T$ the partial latency in milliseconds. The remaining derived CSV fields are:
 
@@ -47,4 +47,4 @@ For each instance, let $F$ be the scheme's score, $F_L$ its local-WDR reference,
 
 Summary values average these per-instance ratios; they need not equal ratios of the displayed summary means. The artificial denominators and surrogate objective make these exploratory descriptors, not calibrated radio or communication-efficiency measures. In particular, the local row's finite `objective_per_kb` does not represent a measured return per communicated byte.
 
-The original budget, boundary and latency figures remain in the [complete earlier-results collection](baseline/README.md); their conclusions are subject to the same qualifications.
+The [earlier experiments](baseline/README.md) contain additional budget, boundary and latency plots under the same modeling assumptions.

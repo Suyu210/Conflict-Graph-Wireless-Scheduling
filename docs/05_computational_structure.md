@@ -2,11 +2,11 @@
 
 [Methods](03_methods.md) · [Evaluation](04_evaluation.md) · [Recorded computation results](../reports/tables/computation/computation_summary.csv)
 
-This study keeps three questions separate: how much work an implementation can require as inputs grow, how long the present NumPy code takes on a CPU, and which operations might be suitable for a future parallel implementation. Complexity is an analysis of the code, CPU timings are observations, and the scalar/vector/matrix profile is a handcrafted workload model. No experiment here executes a GPU implementation.
+WDR and Mask Matrix both perform substantial matrix work, yet Weight Greedy is faster on the recorded CPU runs. To understand that difference, this chapter examines the algorithms' growth in work, measured NumPy runtimes, and opportunities for parallel execution. The scalar/vector/matrix counts are an analytical workload model; the experiments run on a CPU.
 
-## Scope and retained experiment coverage
+## Configurations and repetitions
 
-The computation suite covers all twelve distinct configurations represented by the original compute-profile experiment families. Duplicate default-condition aliases are consolidated rather than treated as independent evidence.
+The computation suite contains twelve configurations spanning candidate-set size, overlap condition, and relation reuse. Files that are aliases of the same default condition count as one configuration.
 
 | Family | Configurations | Instances per configuration | Algorithms |
 | --- | --- | ---: | --- |
@@ -14,9 +14,9 @@ The computation suite covers all twelve distinct configurations represented by t
 | Default-C | Each of hard, pairwise, aggregate × full/no reuse, full/reuse 0.8, incremental/reuse 0.8 | 3 seeds × 50 slots = 150 | Four current heuristics |
 | Toy exact | Hard binary, full/no reuse; hard binary, incremental/reuse 0.8 | 1 seed × 10 slots = 10 | Four heuristics and exact MWIS |
 
-The suite performs three CPU repetitions of each fixed candidate stream and one deterministic operation-profile replay. It records **17,580 CPU rows, 5,860 profile rows, and 50 configuration–algorithm summaries**. Repetitions are repeated timing observations of the same inputs, not additional random seeds. The current Default-A comparison includes Mask Matrix. A historical Default-A table instead included `wdr_local_search`, which is absent from the retained solver implementation; that historical entry is not presented as a reproduced current algorithm.
+The suite performs three CPU repetitions of each fixed candidate stream and one deterministic operation-profile replay. It records **17,580 CPU rows, 5,860 profile rows, and 50 configuration–algorithm summaries**. Repetitions time the same inputs; they do not add random seeds. The Default-A comparison includes Mask Matrix. Earlier Default-A results included `wdr_local_search`, which left the comparison in June 2026; those results remain in the [baseline archive](../reports/baseline/README.md), outside this four-heuristic suite.
 
-The new suite is separate from the core seven-run results and their manifest. Its raw observations, summaries, and provenance are complete in [the computation table directory](../reports/tables/computation):
+These timings were collected separately from the core seven-run comparison. The [computation table directory](../reports/tables/computation) contains:
 
 - [CPU and quality observations](../reports/tables/computation/computation_raw.csv), including repetition, seed, slot, and algorithm;
 - [per-instance modeled operations](../reports/tables/computation/computation_profiles.csv), including seed and slot;
@@ -44,7 +44,7 @@ Source: the `default-c-hard_binary` rows of the [combined summary](../reports/ta
 
 ## Implementation complexity
 
-Let $n$ be candidate count, $k\le n$ the number selected, $m$ user count, $L$ PRB count, and $a_j$ active candidate count before selection $j$. User groups contain at most two users, and current presets bound candidate interval length by six. The following costs describe the retained dense implementation, with fixed-size candidate keys and ordinary constant-time array/index operations.
+Let $n$ be candidate count, $k\le n$ the number selected, $m$ user count, $L$ PRB count, and $a_j$ active candidate count before selection $j$. User groups contain at most two users, and current presets bound candidate interval length by six. The following costs describe the dense implementation, with fixed-size candidate keys and ordinary constant-time array/index operations.
 
 | Component | Time bound / work scale | Storage beyond the candidate list | Mechanism |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ WDR's matrix expression is not evidence of a quadratic solver. The current code 
 
 The twelve-case suite does not fit an empirical asymptotic scaling law. Default-A and Default-C are two configured sizes, and their graph density and schedules also change. The bounds above come from loop and data-structure analysis, not from treating two runtimes as a complexity estimate.
 
-## Termination is different from optimal convergence
+## Why the algorithms stop
 
 First Fit scans a finite ordered list. Each iteration of Weight Greedy or WDR removes at least the chosen candidate; each valid Mask Matrix candidate conflicts with its own nonempty incidence support and is therefore deactivated. These procedures terminate after at most $n$ accepted selections and preserve their respective hard feasibility rules. Empty candidate lists return empty schedules.
 
@@ -92,7 +92,7 @@ These categories deliberately simplify many costs. For example, the profile reco
 
 The additional fields provide overlapping views of the same work:
 
-| Field | Retained interpretation |
+| Field | Interpretation |
 | --- | --- |
 | `mac_ops` | Dense matrix-vector positions for Mask Matrix; active-matrix elements reduced for WDR. “MAC-equivalent” is an accounting analogy, not executed fused multiply-adds or wireless MAC-layer processing. |
 | `matrix_element_ops` | Incidence setup/products for Mask Matrix, active matrix elements for WDR |
@@ -103,13 +103,13 @@ The additional fields provide overlapping views of the same work:
 
 These columns must not be added to `total_ops`, and they need not be disjoint from one another. The current WDR computes row sums rather than literal matrix-vector multiply-adds.
 
-For example, in Default-C aggregate/reuse/incremental, Mask Matrix averages 59,948.4 `mac_ops`, 66,043.5 `matrix_element_ops`, 270.5 `reduction_ops`, and 835.9 `mask_element_ops`. WDR averages 31,458.6, 31,458.6, 32,020.6, and 1,202.8 respectively. These reproduce the modeled workload pattern of the retained baseline while the CPU times are newly measured.
+For example, in Default-C aggregate/reuse/incremental, Mask Matrix averages 59,948.4 `mac_ops`, 66,043.5 `matrix_element_ops`, 270.5 `reduction_ops`, and 835.9 `mask_element_ops`. WDR averages 31,458.6, 31,458.6, 32,020.6, and 1,202.8 respectively. The operation counts agree with the earlier profiles; CPU times come from this suite's three repetitions.
 
 For toy exact MWIS, $n=21$ produces a static estimate of **44,040,192 scalar units** per instance. The recorded mean CPU time is about **0.195 ms**, because the branch-and-bound solver prunes rather than enumerating all subsets. The estimate is not an instruction counter and should never be presented as the actual number of operations executed.
 
 ## What hardware affinity can and cannot say
 
-The legacy `gpu_affinity` field computes
+The `gpu_affinity` field computes
 
 $$
 g=\texttt{tensor\_share}+0.5\,\texttt{vector\_share}.
@@ -129,13 +129,13 @@ For Default-C hard instances the shape proxies are 0.985 for Mask Matrix, 0.966 
 
 A hardware study would require actual equivalent GPU kernels, identical input instances and objectives, synchronized timing, warm-up, transfer and graph-construction accounting, batching policy, precision settings, and hardware/environment records. Such an implementation and benchmark remain future work. GPU shape and distributed communication are also different questions: a convenient local matrix operation does not by itself imply compact or useful inter-cell messages.
 
-This separation follows the assessment approach in NVIDIA's [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#assess): locate actual execution-time bottlenecks before deciding what to parallelize. Its discussion of [device work](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#what-runs-on-a-cuda-enabled-device) also includes data-transfer overhead and sufficient parallel workload when judging acceleration. These are methodological references; they do not validate the project's assigned affinity formula or supply a GPU result for this code.
+NVIDIA's [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#assess) starts with execution-time bottlenecks when assessing parallelization. Its discussion of [device work](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#what-runs-on-a-cuda-enabled-device) also considers transfer overhead and the amount of parallel work. Those are practical requirements for testing the possibilities suggested by this profile; the assigned affinity formula itself remains uncalibrated.
 
 ## Full versus incremental evidence
 
 For each of the three Default-C conditions at reuse probability 0.8, the suite verifies matched quality metrics and solver-profile counts between full and incremental construction. Matching operation profiles is expected: graph construction changes, while the selected solver body receives the same matrices. The full constructor evaluates every unordered pair; the incremental constructor divides those pairs into cached relations and recomputations. Their sum remains $n(n-1)/2$ per slot.
 
-This preserves the original distinction between construction work and solver work. Timing differences belong to the measured CPU columns; changes in cached-pair counts cannot be interpreted as GPU acceleration. The complete raw tables retain every configuration and timing repetition, including any conditions where reuse overhead narrows or reverses a speed benefit.
+The raw tables include every configuration and timing repetition, including conditions where cache overhead narrows or reverses a speed benefit. Pair counts explain how construction work changes; CPU timings show whether that change saves time.
 
 In this three-repetition suite, the hard-condition graph mean increases from 2.548 ms with full construction to 2.814 ms with caching, despite fewer relation recomputations. The pairwise and aggregate conditions show lower cached means. Cache overhead can outweigh savings when relations are cheap; the observed benefit is conditional on the relation model and execution environment.
 
@@ -149,6 +149,6 @@ python experiments/run_compute_review.py --verify --out-dir outputs/computation
 python experiments/run_compute_review.py --verify --out-dir reports/tables/computation
 ```
 
-The first command generates all twelve configurations. The second validates the newly generated files. The third checks the recorded public evidence without rerunning the experiment. Relative output paths resolve from the repository root, so the script can also be invoked by its absolute path from another directory.
+The first command generates all twelve configurations. The second validates those files. The third checks the tables included in the repository without rerunning the experiment. Relative output paths resolve from the repository root, so the script can also be invoked by its absolute path from another directory.
 
-Verification checks configuration and algorithm coverage, repetition/seed/slot keys, raw quality invariance across repetitions, the three full/incremental comparisons, graph-pair accounting, finite nonnegative times and operation estimates, profile identities, all summary arithmetic, and source/table fingerprints. Fingerprints use CRLF-to-LF normalization for cross-platform Git checkouts. The computation manifest is independent of the core result manifest. It records evidence identity, not proof of physical-network validity or of measured GPU execution.
+Verification checks configuration and algorithm coverage, repetition/seed/slot keys, raw quality invariance across repetitions, the three full/incremental comparisons, graph-pair accounting, finite nonnegative times and operation estimates, profile identities, all summary arithmetic, and source/table fingerprints. Fingerprints use CRLF-to-LF normalization for cross-platform Git checkouts. The computation manifest records this suite's source files, configuration, environment, and tables separately from the core result manifest.
