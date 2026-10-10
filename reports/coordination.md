@@ -36,14 +36,14 @@ The scoring omits within-cell soft penalties, differs from selection pressure in
 
 ## Derived efficiency and reference-gap fields
 
-For each instance, let $F$ be the scheme's score, $F_L$ its local-WDR reference, $F_C$ its central-WDR reference, $B$ modeled bytes, and $T$ the partial latency in milliseconds. The remaining derived CSV fields are:
+For each instance, let $`F`$ be the scheme's score, $`F_L`$ its local-WDR reference, $`F_C`$ its central-WDR reference, $`B`$ modeled bytes, and $`T`$ the partial latency in milliseconds. The remaining derived CSV fields are:
 
 | Field | Per-instance definition | Reading limitation |
 |---|---|---|
-| `objective_gain_over_local` | $F-F_L$ | Signed score change; can be negative |
-| `quality_gap_to_centralized` | $\max(0,F_C-F)/\lvert F_C\rvert$ if $\lvert F_C\rvert>10^{-9}$; otherwise zero | Clipping hides scores above the heuristic reference |
-| `objective_per_kb` | $F/\max(1,B/1024)$ | Uses KiB despite the field name; the one-KiB floor makes zero-byte scores finite |
-| `objective_gain_per_ms` | $(F-F_L)/\max(10^{-9},T)$ | Uses partial modeled latency, not complete network execution time |
+| `objective_gain_over_local` | $`F-F_L`$ | Signed score change; can be negative |
+| `quality_gap_to_centralized` | $`\max(0,F_C-F)/\lvert F_C\rvert`$ if $`\lvert F_C\rvert\gt 10^{-9}`$; otherwise zero | Clipping hides scores above the heuristic reference |
+| `objective_per_kb` | $`F/\max(1,B/1024)`$ | Uses KiB despite the field name; the one-KiB floor makes zero-byte scores finite |
+| `objective_gain_per_ms` | $`(F-F_L)/\max(10^{-9},T)`$ | Uses partial modeled latency, not complete network execution time |
 
 Summary values average these per-instance ratios; they need not equal ratios of the displayed summary means. The artificial denominators and surrogate objective make these exploratory descriptors, not calibrated radio or communication-efficiency measures. In particular, the local row's finite `objective_per_kb` does not represent a measured return per communicated byte.
 

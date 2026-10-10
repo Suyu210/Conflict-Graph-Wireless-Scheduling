@@ -25,15 +25,15 @@ flowchart TD
 
 This diagram contrasts implemented routes, not mutually exclusive mathematical languages. The graph is stored in matrices. Incidence matrices can also support weighted, sparse, or richer models if their operations are changed.
 
-For one slot in the hard condition, candidate-user incidence $U$ and candidate-PRB incidence $R$ give
+For one slot in the hard condition, candidate-user incidence $`U`$ and candidate-PRB incidence $`R`$ give
 
-$$
-H_{ij}=\mathbf1[(UU^\top+RR^\top)_{ij}>0],\qquad i\ne j.
-$$
+```math
+H_{ij}=\mathbf1[(UU^\top+RR^\top)_{ij}\gt 0],\qquad i\ne j.
+```
 
 The binary resource-capacity and pairwise-conflict constraints have the same feasible set. The [formulation](02_formulation.md#why-resource-matrices-describe-the-same-binary-problem) proves this and explains why their continuous relaxations can differ. With the same reward order and tie handling, Weight Greedy and Mask Matrix consequently select the same hard-condition schedule.
 
-WDR changes the decision rule to $w_i/(1+\sum_{j\in A}(H_{ij}+C_{ij}))$, where $A$ is the active set. The extra signal is active conflict pressure. It can be computed using matrix operations too; its potential benefit comes from using different information to rank actions.
+WDR changes the decision rule to $`w_i/(1+\sum_{j\in A}(H_{ij}+C_{ij}))`$, where $`A`$ is the active set. The extra signal is active conflict pressure. It can be computed using matrix operations too; its potential benefit comes from using different information to rank actions.
 
 Under relaxed conditions, the implementation changes another layer: graph solvers retain only shared-user hard edges, while Mask Matrix continues to exclude every shared PRB. Different outcomes then mix a feasible-set change with any selection-rule difference. This does not establish that matrices are incapable of representing soft interference.
 
@@ -76,7 +76,7 @@ The cells below describe current operations rather than assigned quality scores.
 
 Every selected action has a contiguous interval because of the generator, not because WDR repairs contiguity. Every algorithm can choose MU2 because MU2 is a candidate type; a larger selected-MU2 count alone does not prove better pair quality. Zero modeled conflicts certifies the active model's pairwise constraints, not real radio feasibility.
 
-For positive generated rewards, the graph greedy procedures terminate after at most $n$ additions because each addition removes at least itself. They normally produce maximal hard-independent sets: no remaining candidate can simply be added. A maximal set need not have maximum cardinality or maximum reward. Under relaxed costs, a maximal hard-feasible set can even contain additions whose net marginal objective is negative.
+For positive generated rewards, the graph greedy procedures terminate after at most $`n`$ additions because each addition removes at least itself. They normally produce maximal hard-independent sets: no remaining candidate can simply be added. A maximal set need not have maximum cardinality or maximum reward. Under relaxed costs, a maximal hard-feasible set can even contain additions whose net marginal objective is negative.
 
 ## Following an entire run without mixing costs
 
@@ -97,7 +97,7 @@ The [baseline archive](../reports/baseline/README.md) includes condition-quality
 
 The earlier multidimensional summary averaged objective, throughput proxy, spatial reuse, fairness, MU2 count, and solver time across the three conditions. Its `Soft/higher robustness` column was the mean objective over the two relaxed conditions. That label should be read as a relaxed-condition score, not as a sensitivity experiment or a robustness guarantee.
 
-For a higher-is-better quantity $z_a$ of algorithm $a$, the earlier display used $z_a/\max_b z_b$ when the maximum was positive, clipped to $[0,1]$. Runtime efficiency used $\min_{b:z_b>0}z_b/z_a$ for positive runtimes. The `GPU affinity` value was the profiler's assigned formula rather than a measured GPU result; it was inserted directly instead of normalized with these rules.
+For a higher-is-better quantity $`z_a`$ of algorithm $`a`$, the earlier display used $`z_a/\max_b z_b`$ when the maximum was positive, clipped to $`[0,1]`$. Runtime efficiency used $`\min_{b:z_b\gt 0}z_b/z_a`$ for positive runtimes. The `GPU affinity` value was the profiler's assigned formula rather than a measured GPU result; it was inserted directly instead of normalized with these rules.
 
 Thus normalized rows depend on the chosen methods, scenarios, scaling rules, and timing observations. Averaging objectives from different conditions is a descriptive composite, not an estimate of one common optimization target. A Pareto position involving a proxy axis has the meaning of that proxy, and is not automatically a hardware frontier.
 

@@ -15,9 +15,9 @@ The study starts with a finite set of wireless transmission choices and asks how
 | Hard, soft-pair and higher-order reuse models | Implemented scoring conditions; aggregate penalty is evaluated but not optimized by current selection rules | [Formulation](../docs/02_formulation.md#relaxed-overlap-separate-hard-constraints-from-costs) |
 | Independent, maximal and maximum-weight sets; non-matroid feasible family | Definitions and a concrete counterexample | [Formulation](../docs/02_formulation.md), [methods](../docs/03_methods.md#a-concrete-success-and-a-counterexample) |
 | WDR success and failure cases | Two executable star examples; no universal WDR superiority asserted | [Methods](../docs/03_methods.md#a-concrete-success-and-a-counterexample), [checks](mathematical_checks.md) |
-| Strict Weight Greedy's standard $1/b$ bound | Charging argument under nonnegative weights and resource-set assumptions; not a new theorem or WDR guarantee | [Methods](../docs/03_methods.md#a-standard-bound-for-the-strict-reward-greedy-baseline) |
+| Strict Weight Greedy's standard $`1/b`$ bound | Charging argument under nonnegative weights and resource-set assumptions; not a new theorem or WDR guarantee | [Methods](../docs/03_methods.md#a-standard-bound-for-the-strict-reward-greedy-baseline) |
 | Diminishing returns / nonmonotonicity | Direct derivation for nonnegative pair and convex occupancy penalties; separate from constrained algorithm guarantees | [Formulation](../docs/02_formulation.md#a-property-of-the-score-diminishing-marginal-returns) |
-| Soft-information approximation and $2\varepsilon+\delta$ bound | Conditional error bound; current distributed algorithm has no certified $\delta$ | [Extensions](../docs/06_extensions_and_research_directions.md), [checks](mathematical_checks.md) |
+| Soft-information approximation and $`2\varepsilon+\delta`$ bound | Conditional error bound; current distributed algorithm has no certified $`\delta`$ | [Extensions](../docs/06_extensions_and_research_directions.md), [checks](mathematical_checks.md) |
 
 ## Computation and extensions
 

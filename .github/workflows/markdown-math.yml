@@ -1,0 +1,28 @@
+name: Markdown math
+
+on:
+  push:
+    paths:
+      - '**/*.md'
+      - 'scripts/check_markdown_math.py'
+      - 'tests/test_markdown_math.py'
+      - '.github/workflows/markdown-math.yml'
+  pull_request:
+    paths:
+      - '**/*.md'
+      - 'scripts/check_markdown_math.py'
+      - 'tests/test_markdown_math.py'
+      - '.github/workflows/markdown-math.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check rendering regressions
+        run: python3 -m unittest discover -s tests -p test_markdown_math.py
+      - name: Check tracked Markdown
+        run: python3 scripts/check_markdown_math.py

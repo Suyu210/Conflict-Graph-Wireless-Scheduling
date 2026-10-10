@@ -30,25 +30,25 @@ This particular control-first rule can select a user's control action before con
 
 ## Weight Greedy: reward with hard-neighbor removal
 
-Let $A$ be the active candidates and $S$ the selected set, initially $V$ and the empty set. With $N_H(i)$ denoting hard neighbors, each iteration is
+Let $`A`$ be the active candidates and $`S`$ the selected set, initially $`V`$ and the empty set. With $`N_H(i)`$ denoting hard neighbors, each iteration is
 
-$$
+```math
 i^*\in\arg\max_{i\in A}w_i,\qquad
 S\leftarrow S\cup\{i^*\},\qquad
 A\leftarrow A\setminus(\{i^*\}\cup N_H(i^*)).
-$$
+```
 
 Ties choose the first active candidate in input-index order. Removing hard neighbors maintains feasibility. The algorithm does not subtract soft penalties when ranking candidates, and it does not check whether an addition reduces the final penalized objective. In relaxed conditions, a higher result can arise from allowing more combinations even though the ranking rule still uses reward alone.
 
 ## Mask Matrix: the same strict greedy rule in another representation
 
-Using the candidate-user matrix $U$ and candidate-PRB matrix $R$ defined in the [formulation](02_formulation.md), selecting $i$ blocks candidate $j$ when
+Using the candidate-user matrix $`U`$ and candidate-PRB matrix $`R`$ defined in the [formulation](02_formulation.md), selecting $`i`$ blocks candidate $`j`$ when
 
-$$
+```math
 \left(\exists u: U_{ju}U_{iu}=1\right)
 \quad\text{or}\quad
 \left(\exists r:R_{jr}R_{ir}=1\right).
-$$
+```
 
 The implementation computes those existence tests with Boolean matrix-vector operations. It then chooses the next highest-weight active candidate.
 
@@ -60,12 +60,12 @@ In relaxed conditions, Mask Matrix continues to forbid all shared PRBs. It does 
 
 WDR denotes weight-to-degree ratio in the hard model. In the relaxed models, degree is extended to weighted pressure. Define
 
-$$
+```math
 P=H+C,\qquad p_i(A)=\sum_{j\in A}P_{ij},\qquad
 s_i(A)=\frac{w_i}{1+p_i(A)}.
-$$
+```
 
-The algorithm selects an active maximizer of $s_i(A)$, using input-index order for ties, and applies the same hard-neighbor removal as Weight Greedy. It recalculates pressure on the remaining candidates after each selection. Under `hard_binary`, $C=0$ and $p_i(A)$ is active degree.
+The algorithm selects an active maximizer of $`s_i(A)`$, using input-index order for ties, and applies the same hard-neighbor removal as Weight Greedy. It recalculates pressure on the remaining candidates after each selection. Under `hard_binary`, $`C=0`$ and $`p_i(A)`$ is active degree.
 
 The denominator estimates how disruptive an action is to remaining alternatives. It counts hard conflicts without valuing the blocked alternatives individually. Adding unit hard-edge costs and soft penalties also fixes a heuristic scale: the soft penalty coefficient affects both the evaluation objective and WDR's ordering.
 
@@ -77,10 +77,10 @@ Consider four data actions from different users in one slot. Their hard conflict
 
 | Action | Interval | Reward | Hard neighbors |
 |---|---|---:|---|
-| A | $[0,6)$ | 9 | B, C, D |
-| B | $[0,2)$ | 5 | A |
-| C | $[2,4)$ | 5 | A |
-| D | $[4,6)$ | 5 | A |
+| A | $`[0,6)`$ | 9 | B, C, D |
+| B | $`[0,2)`$ | 5 | A |
+| C | $`[2,4)`$ | 5 | A |
+| D | $`[4,6)`$ | 5 | A |
 
 ```mermaid
 graph LR
@@ -89,31 +89,31 @@ graph LR
     D["D: weight 5"] --- A
 ```
 
-Weight Greedy and Mask Matrix choose A and obtain 9. WDR initially assigns A score $9/4=2.25$ and each leaf score $5/2=2.5$. Choosing a leaf removes A, after which all three leaves are selected, yielding 15.
+Weight Greedy and Mask Matrix choose A and obtain 9. WDR initially assigns A score $`9/4=2.25`$ and each leaf score $`5/2=2.5`$. Choosing a leaf removes A, after which all three leaves are selected, yielding 15.
 
 Now change the leaf rewards to 5, 1, and 1. WDR still begins with B, but the three leaves total only 7. Weight Greedy still obtains 9. The example shows both the value and the limitation of degree discounting: it sees how many alternatives are blocked, without computing their best joint value. No general dominance or approximation ratio for WDR follows from these examples.
 
-The same graph explains why the feasible family is generally not a matroid. Both $\{A\}$ and $\{B,C,D\}$ are independent, but no element of the larger set can be added to the smaller one while preserving independence. The usual matroid augmentation property fails. This concerns independent **vertex** sets, rather than the acyclic edge sets of a graphic matroid.
+The same graph explains why the feasible family is generally not a matroid. Both $`\{A\}`$ and $`\{B,C,D\}`$ are independent, but no element of the larger set can be added to the smaller one while preserving independence. The usual matroid augmentation property fails. This concerns independent **vertex** sets, rather than the acyclic edge sets of a graphic matroid.
 
 For the standard connection between greedy optimization and matroids, see [UMass Advanced Algorithms, Lecture 5](https://people.cs.umass.edu/~mcgregor/611S24/lec05.pdf). The two numerical examples and the strict resource-packing bound below have [reproducible finite checks](../reports/mathematical_checks.md).
 
 ## A standard bound for the strict reward-greedy baseline
 
-Some structure is nevertheless available from the resource sets. Suppose all rewards are nonnegative, each $Q_i$ is nonempty, and
+Some structure is nevertheless available from the resource sets. Suppose all rewards are nonnegative, each $`Q_i`$ is nonempty, and
 
-$$
+```math
 b=\max_i|Q_i|.
-$$
+```
 
-For the strict additive objective, let $S_g$ be the Weight Greedy result and $S^*$ an optimum. The standard set-packing charging argument gives
+For the strict additive objective, let $`S_g`$ be the Weight Greedy result and $`S^*`$ an optimum. The standard set-packing charging argument gives
 
-$$
+```math
 \sum_{i\in S_g}w_i\ge\frac1b\sum_{i\in S^*}w_i.
-$$
+```
 
-To see this, assign each optimal action to the first greedy action that removes it, assigning an action to itself if selected by both. At that iteration the optimal action was still active, so its weight is at most the greedy action's weight. The resource sets of the optimal actions are mutually disjoint. Since every assigned optimal action intersects the greedy action's resource set, there can be at most $b$ assigned actions. Summing the charges proves the inequality.
+To see this, assign each optimal action to the first greedy action that removes it, assigning an action to itself if selected by both. At that iteration the optimal action was still active, so its weight is at most the greedy action's weight. The resource sets of the optimal actions are mutually disjoint. Since every assigned optimal action intersects the greedy action's resource set, there can be at most $`b`$ assigned actions. Summing the charges proves the inequality.
 
-Current presets use at most six PRBs and two user identities per candidate, so $b\le8$. The resulting $1/8$ bound is conservative; an instance may have a smaller $b$. This is an application of a standard argument to the model, not an empirical approximation ratio or a new theorem. It applies to Weight Greedy and its equivalent strict Mask Matrix schedule. It does not transfer automatically to WDR, relaxed objectives, or distributed coordination.
+Current presets use at most six PRBs and two user identities per candidate, so $`b\le8`$. The resulting $`1/8`$ bound is conservative; an instance may have a smaller $`b`$. This is an application of a standard argument to the model, not an empirical approximation ratio or a new theorem. It applies to Weight Greedy and its equivalent strict Mask Matrix schedule. It does not transfer automatically to WDR, relaxed objectives, or distributed coordination.
 
 ## Exact reference and computational cost
 
@@ -121,18 +121,18 @@ Current presets use at most six PRBs and two user identities per candidate, so $
 
 This reference optimizes the additive reward under hard conflicts. It supplies a matching optimum for `hard_binary`; it is not an exact solver for the pairwise or higher-order objective. The default candidate limit is 26, and larger instances are skipped.
 
-For $n$ candidates, $k\le n$ selected actions, $m$ users, and $L$ PRBs, the current dense implementations have the following costs. These describe the code's operations, rather than the best possible implementation of each idea.
+For $`n`$ candidates, $`k\le n`$ selected actions, $`m`$ users, and $`L`$ PRBs, the current dense implementations have the following costs. These describe the code's operations, rather than the best possible implementation of each idea.
 
 | Operation | Time scale | Main qualification |
 |---|---|---|
-| Full pair construction | $O(n^2)$ pair evaluations | User groups contain at most two users |
-| First Fit | $O(n\log n+nk)$ | Sort, then compare to accepted actions |
-| Weight Greedy | $O(kn)$ | Repeated active scans and neighbor masks |
-| Mask Matrix | $O(kn(m+L))$ | Dense user/PRB mask products |
-| WDR | $O(\sum_{j=1}^k a_j^2)$ | $a_j$ is active-set size; at worst $O(n^3)$ |
+| Full pair construction | $`O(n^2)`$ pair evaluations | User groups contain at most two users |
+| First Fit | $`O(n\log n+nk)`$ | Sort, then compare to accepted actions |
+| Weight Greedy | $`O(kn)`$ | Repeated active scans and neighbor masks |
+| Mask Matrix | $`O(kn(m+L))`$ | Dense user/PRB mask products |
+| WDR | $`O(\sum_{j=1}^k a_j^2)`$ | $`a_j`$ is active-set size; at worst $`O(n^3)`$ |
 | Exact search | Exponential worst case | Candidate guard limits its intended use |
 
-The graph stores dense $n\times n$ arrays. WDR extracts and reduces the active pressure submatrix repeatedly; current code does not maintain row sums incrementally. The experiment builds a shared graph before running the solvers, even though Mask Matrix's own selection does not require it. Therefore graph-build time and solver time must be reported separately.
+The graph stores dense $`n\times n`$ arrays. WDR extracts and reduces the active pressure submatrix repeatedly; current code does not maintain row sums incrementally. The experiment builds a shared graph before running the solvers, even though Mask Matrix's own selection does not require it. Therefore graph-build time and solver time must be reported separately.
 
 The [full computational analysis](05_computational_structure.md) includes setup/storage costs, finite termination, all operation-count fields, CPU repetitions and hardware-affinity qualifications. [Representation comparison](07_representation_and_method_comparison.md) keeps these computational questions separate from domain capability.
 

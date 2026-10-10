@@ -38,29 +38,29 @@ Slots within a seed share user state, and reuse introduces further temporal depe
 
 ## Single-cell metrics
 
-For selected candidates $S$, candidate utility $w_i$, symmetric pair cost $p_{ij}$, and $m_r(S)$, the number of selected PUSCH candidates covering PRB $r$, the evaluator records
+For selected candidates $`S`$, candidate utility $`w_i`$, symmetric pair cost $`p_{ij}`$, and $`m_r(S)`$, the number of selected PUSCH candidates covering PRB $`r`$, the evaluator records
 
-$$
+```math
 B(S)=\sum_{i\in S}w_i,\qquad
-P(S)=\sum_{i<j,\ i,j\in S}p_{ij},\qquad
+P(S)=\sum_{i\lt j,\ i,j\in S}p_{ij},\qquad
 H(S)=\lambda_H\sum_r\max(0,m_r(S)-\tau)^2.
-$$
+```
 
-`base_objective` is $B$; `soft_penalty` is $P$; `higher_order_penalty` is $H$ only in the higher-order condition and zero otherwise. The reported `objective` is $B-P-H$. In hard-binary instances both penalties vanish. Each MU2 candidate contributes one to $m_r$, although it serves two users.
+`base_objective` is $`B`$; `soft_penalty` is $`P`$; `higher_order_penalty` is $`H`$ only in the higher-order condition and zero otherwise. The reported `objective` is $`B-P-H`$. In hard-binary instances both penalties vanish. Each MU2 candidate contributes one to $`m_r`$, although it serves two users.
 
 | CSV field | Meaning |
 |---|---|
 | `throughput` | Sum of selected PUSCH rate surrogates across their served users. PUCCH contributes no throughput. These values have no calibrated bit/s units. |
 | `utilization` | Fraction of PRBs covered by at least one selected candidate, including PUCCH. |
 | `spatial_reuse` | Sum of selected candidate interval lengths divided by the number of PRBs. It counts candidate occupancy, including PUCCH, and does not multiply MU2 occupancy by two. It may exceed one. |
-| `jain_fairness` | $(\sum_u r_u)^2/(U\sum_u r_u^2)$ over all configured users, including unserved users with zero throughput; defined as zero if total throughput is zero. It is per-slot fairness, not long-run service fairness. |
+| `jain_fairness` | $`(\sum_u r_u)^2/(U\sum_u r_u^2)`$ over all configured users, including unserved users with zero throughput; defined as zero if total throughput is zero. It is per-slot fairness, not long-run service fairness. |
 | `conflict_count` | Number of selected unordered pairs joined by a hard edge under the active condition. Zero certifies modeled pairwise feasibility only. |
 | `selected_count`, `selected_mu2` | Counts of selected actions and selected two-user PUSCH actions. |
-| `exact_gap` | Per-instance $\max(0,F^*-F)/F^*$ when a positive exact reference exists; otherwise absent from finite-value summaries. |
+| `exact_gap` | Per-instance $`\max(0,F^*-F)/F^*`$ when a positive exact reference exists; otherwise absent from finite-value summaries. |
 
 Exact MWIS maximizes additive utility under hard edges. It supplies an optimality reference only for the hard-binary objective and only on instances within the candidate-count limit. Exact-reference coverage is reported with the results; larger instances have no exact comparison.
 
-Soft-interference and higher-order conditions use the same pair model. The solvers do not use $H(S)$ in their decisions, so identical streams produce identical selections in these two conditions. Their objective difference measures a post-selection congestion cost; it does not demonstrate optimization of that cost. WDR's pair pressure is also a selection heuristic, not the exact marginal gain of the penalized objective.
+Soft-interference and higher-order conditions use the same pair model. The solvers do not use $`H(S)`$ in their decisions, so identical streams produce identical selections in these two conditions. Their objective difference measures a post-selection congestion cost; it does not demonstrate optimization of that cost. WDR's pair pressure is also a selection heuristic, not the exact marginal gain of the penalized objective.
 
 ## Timing and incremental construction
 

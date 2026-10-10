@@ -42,7 +42,7 @@ At candidate reuse probability 0.8, full construction recomputes 3,571 relations
 
 The operation reduction is 62.1%, but hard-condition construction becomes slower in this execution. Cache lookup, dense allocation and pair traversal remain, while the uncached hard relation is relatively cheap. The benefit therefore depends on the cost of the relation being cached. The timings do not establish a deterministic slowdown or speedup on other machines.
 
-If two candidate shapes were each retained independently with probability $p$, their joint retention probability would be $p^2$; $0.8^2=0.64$ helps explain the observed pair reuse. The initial slot has no prior cache, and fresh shapes may coincide, so it is not an exact prediction of the measured 62.1% reuse fraction. Cache validity also requires unchanged relation-defining context.
+If two candidate shapes were each retained independently with probability $`p`$, their joint retention probability would be $`p^2`$; $`0.8^2=0.64`$ helps explain the observed pair reuse. The initial slot has no prior cache, and fresh shapes may coincide, so it is not an exact prediction of the measured 62.1% reuse fraction. Cache validity also requires unchanged relation-defining context.
 
 ## Interpretation and verification
 

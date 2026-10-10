@@ -10,18 +10,18 @@ For each seed, `make_user_state` generates:
 |---|---|---|
 | `channel_vectors` | Independent standard normal coordinates, normalized per user | Real feature directions; default dimension 4 |
 | `correlations` | Absolute inner products of normalized vectors; diagonal set to 1 | Symmetric pairing/interference surrogate |
-| `base_rates` | $\log_2(1+Z)$, where $\log Z\sim\mathcal N(0,0.55^2)$ | Rate proxy, independently sampled from feature directions |
-| `priorities` | Uniform integer in $\{1,2,3\}$ | Control reward and SU weighting input |
+| `base_rates` | $`\log_2(1+Z)`$, where $`\log Z\sim\mathcal N(0,0.55^2)`$ | Rate proxy, independently sampled from feature directions |
+| `priorities` | Uniform integer in $`\{1,2,3\}`$ | Control reward and SU weighting input |
 
 The state remains fixed across all slots of that seed. A new seed generates a new state. There is no fitted model, train/test split, time-varying fading process, or observed traffic demand in this generator.
 
 ## Candidate generation
 
-Each slot includes one PUCCH candidate and two PUSCH SU candidates per user under the single-cell defaults. PUCCH length is one PRB. Data lengths are sampled uniformly from the integers $2$ through $\max(2,\min(6,\lfloor L/4\rfloor))$, where $L$ is the configured PRB count. Starts are sampled uniformly among positions at which the entire interval fits.
+Each slot includes one PUCCH candidate and two PUSCH SU candidates per user under the single-cell defaults. PUCCH length is one PRB. Data lengths are sampled uniformly from the integers $`2`$ through $`\max(2,\min(6,\lfloor L/4\rfloor))`$, where $`L`$ is the configured PRB count. Starts are sampled uniformly among positions at which the entire interval fits.
 
-For MU2, each user ranks potential partners by increasing absolute correlation, retains at most its configured top $K$ partners satisfying $\rho\le\rho_{\max}$, and contributes those pairs to a deduplicated unordered-pair set. One MU2 action is generated per retained pair. A pair is retained if either endpoint shortlists the other, so $K$ is a per-user shortlist size, not a strict upper bound on a user's final number of incident pairs.
+For MU2, each user ranks potential partners by increasing absolute correlation, retains at most its configured top $`K`$ partners satisfying $`\rho\le\rho_{\max}`$, and contributes those pairs to a deduplicated unordered-pair set. One MU2 action is generated per retained pair. A pair is retained if either endpoint shortlists the other, so $`K`$ is a per-user shortlist size, not a strict upper bound on a user's final number of incident pairs.
 
-The single-cell defaults are $K=2$ and $\rho_{\max}=0.5$. The candidate set is sampled rather than exhaustive: most possible intervals and some eligible pairs are absent. The [formulation](../docs/02_formulation.md) defines the reward equations and the distinction between rewards and stored rates.
+The single-cell defaults are $`K=2`$ and $`\rho_{\max}=0.5`$. The candidate set is sampled rather than exhaustive: most possible intervals and some eligible pairs are absent. The [formulation](../docs/02_formulation.md) defines the reward equations and the distinction between rewards and stored rates.
 
 `Candidate` fields are:
 
