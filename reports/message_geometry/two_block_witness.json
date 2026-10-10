@@ -1,0 +1,154 @@
+{
+  "cut_margin": 0.27999999999999936,
+  "edge_cost": [
+    [
+      -0.0,
+      -0.0,
+      -0.18
+    ],
+    [
+      -0.0,
+      -0.18,
+      -1.34
+    ],
+    [
+      -0.18,
+      -1.34,
+      -4.28
+    ]
+  ],
+  "eta": 0.18,
+  "fixed_cut_count": 1,
+  "has_single_dominant_block": false,
+  "joint_profile": [
+    [
+      3.42,
+      3.2399999999999998,
+      2.34
+    ],
+    [
+      3.24,
+      3.06,
+      2.1599999999999997
+    ],
+    [
+      2.34,
+      2.1599999999999997,
+      1.26
+    ]
+  ],
+  "joint_profile_diameter": 2.220446049250313e-16,
+  "lam": 0.8,
+  "note": "Box probability assumes independent Uniform[0,1] rewards; this sufficient event is not the empirical reset frequency.",
+  "perturbation_trials": 128,
+  "sampled_min_cut_margin": 0.20331850712217214,
+  "sampled_min_single_diameter": 0.3840260657912551,
+  "single_profile_diameters": [
+    0.4400000000000004,
+    0.4400000000000004
+  ],
+  "single_profiles": [
+    [
+      [
+        1.8,
+        1.62,
+        0.9400000000000002
+      ],
+      [
+        1.62,
+        1.4400000000000002,
+        0.54
+      ],
+      [
+        0.9400000000000002,
+        0.54,
+        -0.36
+      ]
+    ],
+    [
+      [
+        1.8,
+        1.62,
+        0.9400000000000002
+      ],
+      [
+        1.62,
+        1.4400000000000002,
+        0.54
+      ],
+      [
+        0.9400000000000002,
+        0.54,
+        -0.36
+      ]
+    ]
+  ],
+  "theoretical_margin_lower_bound": 0.040000000000000036,
+  "theoretical_single_diameter_lower_bound": 0.2,
+  "threshold": 2.0,
+  "transfer_tables": [
+    [
+      [
+        1.12,
+        1.8,
+        1.3
+      ],
+      [
+        0.72,
+        1.62,
+        1.3
+      ],
+      [
+        -0.18,
+        0.72,
+        1.12
+      ]
+    ],
+    [
+      [
+        1.12,
+        1.8,
+        1.3
+      ],
+      [
+        0.72,
+        1.62,
+        1.3
+      ],
+      [
+        -0.18,
+        0.72,
+        1.12
+      ]
+    ]
+  ],
+  "uniform_box_dimension": 12,
+  "uniform_box_half_width": 0.03,
+  "uniform_box_probability": 2.176782335999999e-15,
+  "weights": [
+    [
+      [
+        0.4,
+        0.9,
+        0.1
+      ],
+      [
+        0.9,
+        0.4,
+        0.1
+      ]
+    ],
+    [
+      [
+        0.4,
+        0.9,
+        0.1
+      ],
+      [
+        0.9,
+        0.4,
+        0.1
+      ]
+    ]
+  ]
+}

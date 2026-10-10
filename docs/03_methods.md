@@ -2,7 +2,7 @@
 
 [Problem](01_problem.md) · [Formulation](02_formulation.md) · [Evaluation](04_evaluation.md) · [Results](../reports/README.md)
 
-The main algorithms share a finite candidate set, candidate rewards, and a condition-specific hard-conflict matrix. They differ in what information guides the next choice. All are implemented in [algorithms.py](../rrmbg/algorithms.py).
+The main algorithms share a finite candidate set, candidate rewards, and a condition-specific hard-conflict matrix. They differ in what information guides the next choice. The baseline methods below are implemented in [algorithms.py](../rrmbg/algorithms.py). The later [boundary-conditioned scheduler](11_boundary_conditioned_scheduling.md) adds joint improvement under the same objective in a separate module, with a true-objective marginal control and matched time-budget comparisons.
 
 ## What guides the next choice?
 

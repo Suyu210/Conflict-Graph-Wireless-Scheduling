@@ -1,8 +1,29 @@
 # Results and interpretation
 
-These experiments were run on **2026-10-04 UTC** using the implementation in this repository. All inputs are synthetic. [Commands and environment](../experiments/README.md), [source/table fingerprints](../experiments/run_manifest.json), and the [evaluation design](../docs/04_evaluation.md) make the conditions explicit. The tables below are means over matched seed–slot instances, not general performance guarantees.
+The [research story after v1.0](../docs/20_research_story.md) connects the full progression from local information to lower interconnect requirements. This page preserves the original scheduling results and links every subsequent matched study. For the current service comparison, start with [finite-bandwidth results](bandwidth/README.md); for the full original scope, use the [coverage index](coverage.md).
+
+The original baseline experiments below were run on **2026-10-04 UTC** using the implementation in this repository. All inputs are synthetic. [Commands and environment](../experiments/README.md), [source/table fingerprints](../experiments/run_manifest.json), and the [evaluation design](../docs/04_evaluation.md) make the conditions explicit. The tables below are means over matched seed–slot instances, not general performance guarantees.
+
+<details>
+<summary>Research studies added after v1.0, with their individual comparisons</summary>
+
+The later [locality pilot](locality/README.md) and [resource-chain study](resource_chain/README.md), recorded on 2026-10-07, study exact opportunity-cost messages, boundary uncertainty and count-state representations. The completed [local/global research findings](locality_synthesis.md) add joint forgetting, same-model nonlocal examples and complete-schedule certificates. These controlled studies are separate from the wireless scheduling benchmarks. The later [boundary-conditioned study](boundary_scheduling/README.md) returns to the original candidate model and compares joint improvement against unchanged WDR, a true-marginal control and alternative region orders. The [guarded-marginal follow-up](guarded_marginal/README.md) combines the two greedy orderings, giving a 3.19% paired gain in Default-C aggregate cases at 4.53 ms median complete-call time.
+
+The [Boundary Batch Search study](batch_scheduling/README.md), run on **2026-10-10 UTC**, adds local proposal portfolios and compatible batch acceptance. Across 144 matched candidate-model cases, it reaches **3.30%** mean objective improvement over WDR at **38.33 ms** median complete-call time, versus **3.26%** at **244.77 ms** for guided boundary search. Shared boundary requests reduce the encoded logical protocol payload by **79.27%**. Its report connects these advantages to exact boundary values, additive batch gains, and the next kernel and coordination improvements.
+
+The [budgeted proposal study](adaptive_batch/README.md) then improves the batch implementation: an equivalent vectorized kernel plus bounded exchanges reaches **3.33%** average gain at **22.65 ms**, versus **3.30%** at **36.45 ms** for the preceding batch method in the same run. It adds a clique-based local gain bound, a proposal-complementarity counterexample and explicit computation/communication tradeoffs for adaptive allocation.
+
+The [local adaptive study](local_adaptive/README.md) then targets repeated computation and feedback. Caching preserves the central adaptive result and reduces median completion from **27.48 to 24.68 ms**. Local refinement retains **3.280%** mean gain versus **3.284%** centrally, with **49.9% fewer dependent exchanges** and **32.7% fewer protocol bytes**. Completion percentiles, actual deadline return rates and a labeled round-trip-delay model make interaction responsiveness part of the comparison.
+
+The [deadline-aware follow-up](deadline_local/README.md) adds actual emulated RTT and commit waits. At a 100 ms deadline and 10 ms RTT, complete timely returns rise from **23/36 to 36/36**, with unchanged quality and **14.22% fewer protocol bytes**. The [MU compatibility study](mu_lease/README.md) separately derives a finite lifetime for spatially compatible groups and evaluates 1,032 existing MU2 pairs under stated channel-drift envelopes.
+
+The [completion and MU reuse study](completion_mu/README.md) brings region construction, boundary preparation and return work into admission decisions. It also compares renewing MU authorization every call with reusing groups whose conditioning certificate covers the full decision and use window. Both comparisons retain the earlier schedulers and frozen snapshots. The new completion rule returns on time in **432/432** timed calls, versus **412/432** for the previous reserve rule. At 100 ms / 10 ms in the slow-drift MU stream, lease reuse lowers median completion from **92.26 to 85.49 ms** and total dependent exchanges by **13.35%**, while preserving approximately the same objective gain.
+
+The [reuse-margin follow-up](mu_slack/README.md) separates MU return work from caller validation, retains half the estimated reuse saving, and adds an optional value threshold for late exchanges. Four policies run on the same deadline, RTT and channel trajectories; the comparison includes all cold calls and separates the return-margin and interaction-gate effects. At 100 ms / 5 ms, the combined control preserves 3.598% mean gain and all 216 joint-service successes, while reducing median completion by 21.1% and total bytes by 17.0% relative to the previous lease. At 100 ms / 10 ms, the margin-only control reaches 216/216 joint successes versus 211/216 for that baseline.
 
 This page presents the core scheduling results. The complete study also includes [CPU and computation](computation.md), [all communication budgets](coordination.md), [finite mathematical checks](mathematical_checks.md), and the [study index](coverage.md). The [earlier experiments](baseline/README.md) document previous model versions.
+
+</details>
 
 ## Hard exclusions: a quality–cost tradeoff
 
@@ -119,8 +140,18 @@ The [complete coordination report](coordination.md) presents all five budgets, i
 
 ## What remains unresolved
 
-The most direct algorithmic question is whether a selection rule based on actual penalized marginal gain can improve the quality–cost tradeoff. A fair distributed comparison would first align selection and evaluation objectives, local solvers, and communication accounting. Broader seeds, alternative candidate generators, controlled timing trials, and physical-layer validation would be needed before moving beyond the present synthetic conclusions.
+The marginal and boundary follow-ups now demonstrate improvements in the quality–cost tradeoff. The next algorithmic question is how to allocate proposal effort and pack compatible batches to obtain more improvement per millisecond and per exchanged byte. A fair distributed comparison would first align selection and evaluation objectives, local solvers, and communication accounting. Broader seeds, alternative candidate generators, controlled timing trials, and physical-layer validation would be needed before moving beyond the present synthetic conclusions.
 
 The [three mathematical questions](../docs/06_extensions_and_research_directions.md#three-focused-mathematical-questions) connect these experiments to local resource structure, objective-aligned selection, and the cost of omitting interference information.
 
-Twenty tests check model and implementation behavior, including rejection of invalid archive metadata under both normal and optimized Python execution. A separate [evidence verifier](../experiments/verify_results.py) checks the committed numerical tables and their source fingerprints. These checks support reproducibility and internal consistency; they do not establish external validity.
+Twenty core tests check model and implementation behavior, including rejection of invalid archive metadata under both normal and optimized Python execution. A separate [evidence verifier](../experiments/verify_results.py) checks the committed numerical tables and their source fingerprints. Nine path-locality tests, twelve resource-chain tests, thirteen message-geometry tests and eight complete-scheduling tests bring that research stage to 62 tests. Eight boundary-scheduling tests and six guarded-marginal tests brought that stage to 76 tests. With the public-contract, mathematical-documentation and 16 new batch-scheduling checks, that stage passed 102 tests. Sixteen budgeted-proposal and exchange tests brought that stage to 118. Fifteen boundary-cache, local-quota and response-compaction tests brought that stage to 133. Fifteen deadline-control tests and five MU-certificate tests bring the current suite to 153. An additional [rational verifier](../experiments/verify_locality_theory.py) checks the explicit joint-reset and nonlocal constructions independently of NumPy. These checks support reproducibility and internal consistency; they do not establish external validity.
+
+## Equal service with finite bandwidth
+
+The [bandwidth study](bandwidth/README.md) retains the current MU margin and local value gate as its paired baseline. It adds lossless regional encoding and bandwidth-aware admission, and waits for actual payload serialization inside each measured request, reply and commit. The comparison keeps paired objective quality, deadline return fraction and mean/median/P95/P99 completion fixed when finding feasible RTT and bandwidth settings.
+
+## The complete research account
+
+The [integrated account](../docs/20_research_story.md) explains why each addition was needed, which mathematical structure supports it, and what the matched experiment changed. It connects the original greedy tradeoff to exact boundary statistics, compatible proposal portfolios, local adaptation, expiring MU authorization and the equal-service interconnect region. The detailed studies above retain all intermediate results and conditions.
+
+The latest verification includes 269 passing tests. The finite-bandwidth study contains 30,348 measured calls, including 486 exact-equivalence pairs in its fixed-work control; independent reconstruction covers all 29,376 finite-budget objectives, completion/use windows and the resulting frontiers. Earlier test totals in this page describe their respective research stages.

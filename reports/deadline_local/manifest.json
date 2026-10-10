@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-10-10T06:36:20.775824+00:00",
+  "status": "complete",
+  "seed": 20261010,
+  "trials_per_original_preset": 12,
+  "replays": 3,
+  "structured8_trials": 4,
+  "structured16_trials": 2,
+  "timed_trials": 3,
+  "budgets_ms": [
+    25.0,
+    50.0,
+    100.0
+  ],
+  "injected_worker_rtts_ms": [
+    0.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "methods": [
+    "greedy_wdr",
+    "guarded_marginal",
+    "batch_fast_exchange",
+    "batch_local_original",
+    "batch_transport_legacy",
+    "batch_deadline_reserved"
+  ],
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "rrmbg/adaptive_batch_scheduler.py": "0e91e70921f93876b5a4f5f4464d477b375af7f218562846caffbbaea90ae469",
+    "rrmbg/local_adaptive_scheduler.py": "13eb32e46ecac04d04e2f02dfb610f207a1c5630f4a2b8c40d9ae2dd26525505",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c",
+    "experiments/run_adaptive_batch_study.py": "e15228fed026f95f89bd88264fbd5a862b16727860e5f593b79e15107d15dcaa",
+    "experiments/run_local_adaptive_study.py": "22029414250f7bbb818bf860f26587c95938e92846484b508cacd84fcc768a65",
+    "rrmbg/deadline_local_scheduler.py": "c7c7c26f6fee434a0049da8e17c64c103d771cdb99011f363a63f6a923a6f08c",
+    "experiments/run_deadline_local_study.py": "f51d3f30f28533012bfc989e61bd23548576a23ce7a117809128e43bc71de22d"
+  },
+  "source_snapshots_sha256": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "backend": "serial NumPy",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "accounting": {
+    "raw_storage": "Lossless gzip JSON Lines; complete event, round, deadline, and wire records",
+    "fixed": "4 rounds, <=8 regions per round, region size14, K<=8, local quota40; all6methods use same54snapshots",
+    "timed": "whole-call cooperative deadlines25/50/100ms; max64rounds; identical injected latency for reserved and legacy controls",
+    "transport": "real blocking wait once per worker request-response wave and half RTT per successful commit notification; no network executes",
+    "complete_wall_ms": "algorithm return plus independent validation; includes initial WDR, all preparation/computation/encoding/validation and injected waits",
+    "graph": "shared graph construction separately measured; disk writes and serialization excluded from call timing",
+    "protocol": "actual encoded logical bytes; static model deployment and real network excluded",
+    "reference": "same-case fixed-work original local compact; quality thresholds apply to gain over WDR, including zero-reference-gain cases",
+    "joint_service": "complete return by deadline AND at least90% or95% of same-case fixed-local gain; denominator includes every timed call",
+    "latency_tolerance": "largest TESTED RTT with >=90% joint success; no interpolation or monotonicity assumption",
+    "incumbents": "event timestamps are internally validated states; current synchronous API does not stream them; observed response is complete_wall_ms",
+    "calibration": "predeclared deterministic reserve policy; no outcome-driven tuning or discarded measured seeds"
+  },
+  "completed_utc": "2026-10-10T06:38:35.055268+00:00",
+  "calls": 4212,
+  "snapshots": 54,
+  "artifacts": {
+    "snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "runs.jsonl.gz": "cb0adc77d5064a484658c058ed302d529902609088bddc96436e379f54714206",
+    "runs.csv": "3c41dc97ab75eee56d0ee22e400ca506054c73932632e1104cfa4d98e4b509f2",
+    "summary.csv": "96b64a520faaa3fca724c30eab6a50feee3f1021e61d64c65f7eddef48bdf906",
+    "service_summary.csv": "d74612cb8e1e9846d32cd3e50c0803118438202b5f04689d80093998c283848c",
+    "tolerance_summary.csv": "54b29f049257ba132f073badf4b225748fdbddaf97c371f51f8aace35d8a3f4f",
+    "fixed_quality_runtime.png": "531b64f800c3e550ce2583427c2fe83b858bd2632997787e07da4d51d3166695",
+    "joint_service.png": "76f9ba8b35c0d55b7c1ff14ffcbaf4224a94c2665be067831b35b0617d521f05",
+    "deadline_completion.png": "d896111cfcd3a02c05c90d0f506e2c48432abed5927351bd13a58634a230c187",
+    "latency_quality.png": "1822c3c2ebfbabd6edacadffc39f15b0cc1c386c9720ff7ea47dd8e452e94fd9"
+  }
+}

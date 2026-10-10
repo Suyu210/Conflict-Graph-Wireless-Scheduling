@@ -1,0 +1,175 @@
+{
+  "status": "complete",
+  "created_utc": "2026-10-10T07:24:30.946299+00:00",
+  "seed": 20261010,
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "rrmbg/adaptive_batch_scheduler.py": "0e91e70921f93876b5a4f5f4464d477b375af7f218562846caffbbaea90ae469",
+    "rrmbg/local_adaptive_scheduler.py": "13eb32e46ecac04d04e2f02dfb610f207a1c5630f4a2b8c40d9ae2dd26525505",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c",
+    "experiments/run_adaptive_batch_study.py": "e15228fed026f95f89bd88264fbd5a862b16727860e5f593b79e15107d15dcaa",
+    "experiments/run_local_adaptive_study.py": "22029414250f7bbb818bf860f26587c95938e92846484b508cacd84fcc768a65",
+    "rrmbg/deadline_local_scheduler.py": "c7c7c26f6fee434a0049da8e17c64c103d771cdb99011f363a63f6a923a6f08c",
+    "experiments/run_deadline_local_study.py": "f51d3f30f28533012bfc989e61bd23548576a23ce7a117809128e43bc71de22d",
+    "rrmbg/completion_budget_scheduler.py": "f963ae524a106877b9c18e8f8406dfac6dc53d1df713271de1b8644fedfb6660",
+    "rrmbg/mu_orthogonality.py": "ed99b1bf516e874afe65815eecfb42a1b63338675fd32c2adbb69fd9b61a3634",
+    "rrmbg/mu_lease_scheduler.py": "683cdd315657d7d64cc8ad6e2603dbc7259ccaa2ce3a34753c9d674a0810f117",
+    "experiments/run_completion_mu_study.py": "c2561e8f24ce0abb5cd1a5c562613ea8603e7f84cdd72d9b79af2d7bd1b3e518"
+  },
+  "source_snapshots_sha256": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+  "replays": 3,
+  "frames_per_stream": 6,
+  "frame_interval_ms": 150.0,
+  "hold_ms": 1.0,
+  "timed_trials": 3,
+  "settings": [
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    }
+  ],
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "backend": "serial NumPy",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "accounting": {
+    "max_rounds": 4,
+    "max_regions_per_round": 8,
+    "max_region_size": 14,
+    "proposal_budget_per_round": 40,
+    "policies": [
+      "refresh",
+      "lease"
+    ],
+    "cold_and_warm": "All six calls, including cold initialization, remain in whole-stream totals",
+    "channel_path": "Per-user independent unit-circle rotation cos(nu*t)*h0+sin(nu*t)*q; q orthogonal to h0; t is exogenous frame start plus this call's elapsed time",
+    "unchanged": "Candidate rewards, hard and soft matrices and original objective stay fixed; only MU validity changes",
+    "refresh": "One actual blocking refresh RTT per batched CSI exchange; sample before wait; no actual network",
+    "scheduling": "Same completion controller; one actual worker RTT plus half RTT for a sent commit notice",
+    "completion": "Synchronous wrapper return plus independent caller objective, certificate and fresh receiver checks",
+    "reference": "Nominal frame-start fresh certificate covering D+1ms; fixed four-round local search, safeguarded by SU-only WDR; reproducible reference, not optimum",
+    "joint95": "All calls counted: complete within D, externally valid MU, and at least95% of reference gain over SU WDR",
+    "calibration": "Predeclared reserve floors and in-stream high-water estimates; no measured results discarded or used to choose settings"
+  },
+  "completed_utc": "2026-10-10T07:30:07.335145+00:00",
+  "calls": 6912,
+  "case_conditions": 12,
+  "references": 360,
+  "artifacts": {
+    "snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "runs.jsonl.gz": "249daaa93802bd32c8595f04f1f8b860f3553dfa932f6fe4e1835d4fdf6a7c59",
+    "references.jsonl.gz": "9c18c416c72db063e34d79f34c1e5e7ea7c9365e2e1001f5c02a3e3fc6860885",
+    "runs.csv": "f3cef9de6a0c28f6ea7ed04775077025a1b3776f899dc1a919c5894c63741f18",
+    "summary.csv": "250ccc91d0b4f2792510f6a5431d339e15f28dc50ba56413fa5b14c15b015ac7",
+    "tolerance_summary.csv": "c896703b4f4fae164e2d4aede53e2351f612f343f314b3417230e97acec19d16",
+    "mu_joint_service.png": "fcd2fee2adb06da66843aaf918f3a5643f5a47dbc4094bd717c814c312666f3d",
+    "mu_communication.png": "53ceada4001eb95fe346fff100834ebd2d36616eb83d18587c30c19aeaacf96a",
+    "mu_drift_quality.png": "a87706e938369cbb6b49cee542030e6993ddb921eea68d786551909186f061d4"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-10-10T05:37:49.651959+00:00",
+  "status": "complete",
+  "seed": 20261010,
+  "trials_per_original_preset": 12,
+  "replays": 3,
+  "structured8_trials": 4,
+  "structured16_trials": 2,
+  "timed_trials": 3,
+  "budgets_ms": [
+    25.0,
+    50.0
+  ],
+  "methods": [
+    "greedy_wdr",
+    "guarded_marginal",
+    "batch_original",
+    "batch_fast_greedy",
+    "batch_fast_exchange",
+    "batch_adaptive_greedy",
+    "batch_adaptive_exchange"
+  ],
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "rrmbg/adaptive_batch_scheduler.py": "0e91e70921f93876b5a4f5f4464d477b375af7f218562846caffbbaea90ae469",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c",
+    "experiments/run_adaptive_batch_study.py": "e15228fed026f95f89bd88264fbd5a862b16727860e5f593b79e15107d15dcaa"
+  },
+  "source_snapshots_sha256": "2e43bb0e938b1ea6113f9ac45f3bee3a5361fc510037b600ab71c07683564c6a",
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "backend": "serial NumPy",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "accounting": {
+    "fixed": "4 rounds x up to 8 regions, max region size 14, max K=8 lanes per region",
+    "adaptive": "2 pilot lanes per region; refine at most the highest-ranked half with remaining upper-bound gap; K<=8 per region and round cap R*K",
+    "interaction": "one request-response wave per fixed round; adaptive refinement needs a second wave after pilot feedback when performed",
+    "packing": "greedy versus bounded compatible exchange with at most 4096 pair checks per round",
+    "timed": "25/50 ms whole-call cooperative budgets; at most 64 rounds; new variants enable deadline guard",
+    "complete_wall_ms": "original WDR warm start, internal validation and final independent external validation included",
+    "graph": "snapshot unpacking and graph construction shared across methods; measured separately",
+    "excluded": "snapshot generation, serialization, disk output and plotting",
+    "protocol": "packed logical online request/response/commit bytes with cached static model, not network traffic",
+    "replays": "same algorithm seed across three independent calls; method order deterministically shuffled",
+    "zero_progress": "successful_commit_rounds counts only rounds with accepted proposals; rounds includes all executed rounds"
+  },
+  "completed_utc": "2026-10-10T05:39:20.840618+00:00",
+  "calls": 3906,
+  "snapshots": 54,
+  "artifacts": {
+    "deadline_quality.png": "7607e628f3203e0c9f0aaec3e771d43110db5da24b5ac402d8c43548f80e5257",
+    "quality_runtime.png": "68b9f0b5d12e13d47f5757ecbd17920ab4eff170db00765d0c433be4d48327e2",
+    "runs.csv": "1b42220895bdd0c321ec567074de872c2a4b5b18e4d92c8fdb67c67d729a1b00",
+    "runs.jsonl": "8136cab14945e275243d959ef672d38b3c0d90f948779d81a605318f7937b480",
+    "snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "structured_packing.png": "15664de932e1f4dbf551a622b013df28790b71c652006ddad83cf9f2a83db000",
+    "summary.csv": "9e7ff75ca1b7939544067e1d0803e26aed38f02c55f4eca686ad2caf9f7b50f1",
+    "work_communication.png": "1ad84e242d7d82485de3326d493ae4d5c7f18de5e1413e280122b1e20d7284e3"
+  }
+}

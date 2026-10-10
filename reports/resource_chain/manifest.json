@@ -1,0 +1,124 @@
+{
+  "study": "Count-state messages and locality in a chain of resource blocks",
+  "research_date_utc": "2026-10-07",
+  "config": {
+    "samples": 64,
+    "seed": 20261007,
+    "lengths": [
+      17,
+      33,
+      65
+    ],
+    "radii": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "model": {
+    "users_per_block": 2,
+    "threshold": 2,
+    "active_options": [
+      "L",
+      "R",
+      "LR"
+    ],
+    "root_user": 0,
+    "root_option": "LR",
+    "root_block": "central"
+  },
+  "scenarios": {
+    "no_penalty": {
+      "eta": 0.0,
+      "lam": 0.0
+    },
+    "weak_mixed": {
+      "eta": 0.05,
+      "lam": 0.05
+    },
+    "pair_only": {
+      "eta": 0.18,
+      "lam": 0.0
+    },
+    "mixed": {
+      "eta": 0.18,
+      "lam": 0.35
+    },
+    "strong_mixed": {
+      "eta": 0.18,
+      "lam": 0.8
+    }
+  },
+  "families": {
+    "uniform": [
+      0.0,
+      1.0
+    ],
+    "near_equal": [
+      0.95,
+      1.0
+    ]
+  },
+  "sampling": "Independent weight arrays per family/length/trial; all penalty scenarios and radii reuse each array.",
+  "representation_ablation": "Exact full-context outside profiles are replaced by the affine extension of their first marginal. This isolates representation loss, not limited information or a competitive learned scheduler.",
+  "certificates": "Valid boundary envelopes, not necessarily tight over all admissible exterior graphs. Floating point with tolerance 1e-10, no outward rounding.",
+  "uncertainty": "Monte Carlo standard errors of means and Wilson 95% intervals for root-sign proportions, computed within each configuration.",
+  "theory_events": {
+    "no_penalty": {
+      "c": 0.0,
+      "low": 0.6,
+      "high": 0.7,
+      "probability_lower_bound": 0.023328000000000005
+    },
+    "weak_mixed": {
+      "c": 0.15000000000000002,
+      "low": 0.51,
+      "high": 0.745,
+      "probability_lower_bound": 0.0087981439005
+    },
+    "pair_only": {
+      "c": 0.36,
+      "low": 0.384,
+      "high": 0.8079999999999999,
+      "probability_lower_bound": 0.0016030879532974091
+    },
+    "mixed": {
+      "c": 0.71,
+      "low": 0.17400000000000002,
+      "high": 0.913,
+      "probability_lower_bound": 1.3876038432287994e-05
+    },
+    "strong_mixed": null
+  },
+  "validation": {
+    "containment_failures": 0,
+    "incorrect_sign_certificates": 0,
+    "non_nested_envelopes": 0,
+    "two_separator_failures": 0,
+    "count_profile_reconstruction_failures": 0
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "platform": "Windows"
+  },
+  "source_sha256_lf": {
+    "rrmbg/resource_chain.py": "19d269f1507e3a9986faa79fc5b4e3f7f5c457f8420abd97b8e4c978780e038d",
+    "experiments/run_resource_chain_study.py": "73bd585c9d13786391cf15f67d057de98f0cb03967bbb4967e889ca7f9066600"
+  },
+  "artifact_sha256_lf": {
+    "trials.csv": "16b7ac8e924950c405d93f17ccac6cd646ffcae90d9d68544b0ad034cede75bf",
+    "summary.csv": "cf5f4a073e3aa04a481ade0b70b36b330c35178384c0188013f99edb5893b3df",
+    "representation.csv": "6d5f41bd0cd2259ee778537775d3aea23e47c735b6c6765ce2b897d5100d5e1c",
+    "fixed_price_counterexample.csv": "9428e6b53769ab6e790030da924b83c90ee122134ac37f2edece525faccd673c"
+  },
+  "row_counts": {
+    "trials.csv": 9600,
+    "summary.csv": 150,
+    "representation.csv": 1920,
+    "fixed_price_counterexample.csv": 3
+  }
+}

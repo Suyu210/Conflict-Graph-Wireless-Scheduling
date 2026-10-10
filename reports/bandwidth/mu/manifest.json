@@ -1,0 +1,868 @@
+{
+  "status": "complete",
+  "created_utc": "2026-10-10T18:15:01.759154+00:00",
+  "seed": 20261010,
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "rrmbg/adaptive_batch_scheduler.py": "0e91e70921f93876b5a4f5f4464d477b375af7f218562846caffbbaea90ae469",
+    "rrmbg/local_adaptive_scheduler.py": "13eb32e46ecac04d04e2f02dfb610f207a1c5630f4a2b8c40d9ae2dd26525505",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c",
+    "experiments/run_adaptive_batch_study.py": "e15228fed026f95f89bd88264fbd5a862b16727860e5f593b79e15107d15dcaa",
+    "experiments/run_local_adaptive_study.py": "22029414250f7bbb818bf860f26587c95938e92846484b508cacd84fcc768a65",
+    "rrmbg/deadline_local_scheduler.py": "c7c7c26f6fee434a0049da8e17c64c103d771cdb99011f363a63f6a923a6f08c",
+    "experiments/run_deadline_local_study.py": "f51d3f30f28533012bfc989e61bd23548576a23ce7a117809128e43bc71de22d",
+    "rrmbg/completion_budget_scheduler.py": "f963ae524a106877b9c18e8f8406dfac6dc53d1df713271de1b8644fedfb6660",
+    "rrmbg/mu_orthogonality.py": "ed99b1bf516e874afe65815eecfb42a1b63338675fd32c2adbb69fd9b61a3634",
+    "rrmbg/mu_lease_scheduler.py": "683cdd315657d7d64cc8ad6e2603dbc7259ccaa2ce3a34753c9d674a0810f117",
+    "experiments/run_completion_mu_study.py": "c2561e8f24ce0abb5cd1a5c562613ea8603e7f84cdd72d9b79af2d7bd1b3e518",
+    "rrmbg/slack_aware_scheduler.py": "c94af805a2799214edaebf37599d6208ae592d245e45408fc26028eda4345df0",
+    "rrmbg/mu_slack_scheduler.py": "f4dac0b23ba2ec4c675c9517da3dc5a084bf027659a313f4719b36aa15aec223",
+    "experiments/run_mu_slack_study.py": "fb88742a38853a0c8aef65da7f50ae14c6b2462f2a47404f807daeb0677b66c1",
+    "rrmbg/boundary_wire.py": "5b65887466f70fad7e521049d2de41ca7fb02e1358280d82908c9ebbf6462000",
+    "rrmbg/bandwidth_scheduler.py": "e0f8b481a2e82a1a6b31a77a840a49de6208895b24e10e5f997c59401afcf74f",
+    "rrmbg/mu_bandwidth_scheduler.py": "030acd3af7ec2ae2c0dba6f4f86391d5674938bf12427ee4475a82ab64ad49f8",
+    "experiments/run_bandwidth_study.py": "0e6393bd011810d8fec7f94fd407efbf8e31eaebe207679886b0d26757a29258"
+  },
+  "source_snapshots_sha256": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+  "source_references_sha256": "9c18c416c72db063e34d79f34c1e5e7ea7c9365e2e1001f5c02a3e3fc6860885",
+  "replays": 3,
+  "frames_per_stream": 6,
+  "frame_interval_ms": 150.0,
+  "hold_ms": 1.0,
+  "timed_trials": 3,
+  "methods": [
+    "reference_raw_unaware",
+    "candidate_compact_aware",
+    "ablation_raw_aware",
+    "ablation_compact_unaware"
+  ],
+  "raw_trace_files": [
+    "runs_001.jsonl.gz",
+    "runs_002.jsonl.gz",
+    "runs_003.jsonl.gz",
+    "runs_004.jsonl.gz",
+    "runs_005.jsonl.gz",
+    "runs_006.jsonl.gz",
+    "runs_007.jsonl.gz",
+    "runs_008.jsonl.gz",
+    "runs_009.jsonl.gz",
+    "runs_010.jsonl.gz",
+    "runs_011.jsonl.gz",
+    "runs_012.jsonl.gz"
+  ],
+  "case_conditions_per_shard": 1,
+  "settings": [
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware",
+        "ablation_raw_aware",
+        "ablation_compact_unaware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware",
+        "ablation_raw_aware",
+        "ablation_compact_unaware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware",
+        "ablation_raw_aware",
+        "ablation_compact_unaware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware",
+        "ablation_raw_aware",
+        "ablation_compact_unaware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "2",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "5",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "20",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0,
+      "link_rate_mbps": "inf",
+      "methods": [
+        "reference_raw_unaware",
+        "candidate_compact_aware"
+      ]
+    }
+  ],
+  "expected_calls": 29376,
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "backend": "serial NumPy",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "preregistered_full_study": {
+    "fixed": 972,
+    "slow_primary": 20736,
+    "drift_controls": 6912,
+    "ablations": 1728,
+    "total": 30348
+  },
+  "controls": {
+    "max_rounds": 4,
+    "max_regions_per_round": 8,
+    "max_region_size": 14,
+    "num_proposals": 8,
+    "proposal_budget_per_round": 40,
+    "retained_fraction": 0.5,
+    "outer_tail_floor_ms": 1.0,
+    "caller_validation_reserve_ms": 1.0,
+    "protected_completed_worker_waves": 2,
+    "min_relative_gain_per_ms": 0.0001,
+    "history_decay": 0.5,
+    "codec_and_admission": {
+      "reference_raw_unaware": {
+        "codec": "reference",
+        "bandwidth_admission": false
+      },
+      "candidate_compact_aware": {
+        "codec": "compact",
+        "bandwidth_admission": true
+      },
+      "ablation_raw_aware": {
+        "codec": "reference",
+        "bandwidth_admission": true
+      },
+      "ablation_compact_unaware": {
+        "codec": "compact",
+        "bandwidth_admission": false
+      }
+    }
+  },
+  "accounting": {
+    "cold_and_warm": "Independent six-frame cache stream per method, case, D, RTT, bandwidth and replay; cold frames are included",
+    "input_contract": "Exact preserved54 snapshots and360 nominal fresh-at-frame references; unchanged original objectives and candidate rewards",
+    "link": "One serialized aggregate bottleneck shared by refresh, request, reply and all unicast commit payloads; no parallel link overlap",
+    "transport": "Every direction actually waits half an RTT plus8*encoded_bytes/rate; a worker request/reply pair contains exactly one RTT",
+    "sampling": "MU sampling occurs only after the refresh request reaches the provider for every method",
+    "codec": "Actual encoded packets are decoded and used by workers and the coordinator; encode/decode CPU belongs to total call time",
+    "actual_network_bytes": 0,
+    "gpu_execution": false,
+    "complete": "Synchronous API return plus independent objective, fresh-receiver and certificate checks; exact actual complete+hold checked independently",
+    "serialized_output": "JSON compression and disk writes occur after the measured call; result packaging and live decode remain inside",
+    "reserves": "MU saved-time estimate retains prior CPU+RTT definition; bandwidth admission uses information available before dispatch, not offline reference quality",
+    "joint95": "Timely complete return, valid actual use window, and at least95% fresh-reference improvement over SU WDR",
+    "equivalent_service": "All paired objectives no worse, timely fraction no worse, and every named completion statistic no worse; all_four is primary",
+    "interconnect_dominance": "Candidate RTT at least anchor RTT and candidate bandwidth at most anchor bandwidth, with one strict; no interpolation or monotonicity assumption"
+  },
+  "completed_utc": "2026-10-10T18:40:37.240440+00:00",
+  "calls": 29376,
+  "case_conditions": 12,
+  "references": 360,
+  "artifacts": {
+    "snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "references.jsonl.gz": "9c18c416c72db063e34d79f34c1e5e7ea7c9365e2e1001f5c02a3e3fc6860885",
+    "runs.csv": "292d25e1d2ef99b70ffab98d68a3a2d0babf0e5b5717ef68a3fddd8f94b941f6",
+    "summary.csv": "9380a1ffaf878889e68779ee37f92bffa5d38706a56a10547cdfaf3bbf698a97",
+    "tolerance_summary.csv": "45bc75fab3cdf8d314b56e86703a95f5d1621331793ee34593f645c35f608178",
+    "frontier_comparisons.csv": "c109bf0082a7471ad130782fea706b75d55b0321d624ae10db9aba5d9ac72137",
+    "service_frontier.csv": "2217800d4552a9b4f1102381a321bfbc6ab14cf9ed617fbf33d292c839750a9c",
+    "service_frontier.png": "8d05e99b34d29de55df18661b1ec06f50e2fd2d0d2b620c176ba2cb74af7108a",
+    "serialization_cost.png": "04c48982cbfdb53a33fd79698ea9478442fbfdcefabd137ba6fdee131ab68bdc",
+    "runs_001.jsonl.gz": "f8b9df5347a15f3e6d19492a3574eaf7e77eb163a283be3193da722202cd53b2",
+    "runs_002.jsonl.gz": "8151e71283111e3ded393a30c69bc71a390d106f8878c6ad7ba13e6147d55aaa",
+    "runs_003.jsonl.gz": "4b53279c765abde46b4eab507aacca352588bb3d10d8662341a35daa4e3922a3",
+    "runs_004.jsonl.gz": "9aab8cd3560b4eec13fe3099ff83f5f10fad3d475a2049ba54bf3b90eac53b75",
+    "runs_005.jsonl.gz": "73ac5f51644d23323374f8123f16be99bf11bb7311bbaddd16faf94a81b7be3b",
+    "runs_006.jsonl.gz": "080754ab9fe1f578c23e3cb32f0eb52a69e16bce5fbc13a4191b3d9ee9f25f55",
+    "runs_007.jsonl.gz": "9e25e39e3c1becf67830197076b951e5a5d6a52992cbf56e19fbcd786c8dffee",
+    "runs_008.jsonl.gz": "52f53a511a36f511dc4ef8481a75b128bc1ea2c1cb2f6fb0f3670e1d36bb9b3f",
+    "runs_009.jsonl.gz": "c1d68621285084c9ee5544ff463eaaa83f26f1e497c3152cb43237f350a2b6de",
+    "runs_010.jsonl.gz": "728760d3c90bef6e7c6532e764db84d3efef0e1f445c766f4652677dc1c4d53e",
+    "runs_011.jsonl.gz": "66d8c9726cc9e66b67289afd0f9ca45490263413a6c06b9dba4370c63edfb6ad",
+    "runs_012.jsonl.gz": "4a735ee7c48c97d9de1d2a0c87019189a79164200f0dbba0cc2020809f95dd13"
+  }
+}

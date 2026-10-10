@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="905" viewBox="0 0 1200 905" role="img" aria-labelledby="title desc">
+<title id="title">How user alternatives become a timely coordinated schedule</title><desc id="desc">An incumbent schedule supplies exact boundaries. Small action regions generate several proposals within local quotas. A coordinator checks complete changes and returns compatible improvements before the deadline. Valid MU membership is reused while receiver weights stay fresh.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#526579"/></marker></defs>
+<rect width="1200" height="905" rx="16" fill="#ffffff"/>
+<text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#17324d" text-anchor="start">From user alternatives to a schedule that arrives on time</text>
+<text x="40" y="82" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#526579" text-anchor="start">Local tasks follow interacting actions; they can overlap and need not coincide with cells.</text>
+<rect x="40" y="116" width="1120" height="99" rx="12" fill="#edf3fa" stroke="#2463a3"/>
+<text x="64" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2463a3" text-anchor="start">1  Keep a feasible schedule and prepare exact boundaries</text>
+<text x="64" y="185" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start">Which actions are blocked? What exterior pair cost and resource load must each task retain?</text>
+<line x1="210" y1="215" x2="210" y2="247" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="252" width="340" height="155" rx="12" fill="#f8fafc" stroke="#2463a3"/>
+<text x="210" y="285" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#2463a3" text-anchor="middle">Task around one user group</text>
+<text x="210" y="319" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#17324d" text-anchor="middle">SU / MU and band alternatives</text>
+<text x="210" y="351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">One boundary · several proposals</text>
+<text x="210" y="379" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">Local quota · cached calculations</text>
+<line x1="210" y1="408" x2="210" y2="450" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="215" x2="600" y2="247" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="430" y="252" width="340" height="155" rx="12" fill="#f8fafc" stroke="#2463a3"/>
+<text x="600" y="285" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#2463a3" text-anchor="middle">Task around another group</text>
+<text x="600" y="319" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#17324d" text-anchor="middle">Several joint replacements</text>
+<text x="600" y="351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">One boundary · several proposals</text>
+<text x="600" y="379" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">Local quota · cached calculations</text>
+<line x1="600" y1="408" x2="600" y2="450" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="990" y1="215" x2="990" y2="247" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="820" y="252" width="340" height="155" rx="12" fill="#f8fafc" stroke="#2463a3"/>
+<text x="990" y="285" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#2463a3" text-anchor="middle">Task around a busy resource</text>
+<text x="990" y="319" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#17324d" text-anchor="middle">Resolve coupled choices</text>
+<text x="990" y="351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">One boundary · several proposals</text>
+<text x="990" y="379" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="middle">Local quota · cached calculations</text>
+<line x1="990" y1="408" x2="990" y2="450" stroke="#526579" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="454" width="1120" height="100" rx="12" fill="#eef7f3" stroke="#14796c"/>
+<text x="64" y="489" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#14796c" text-anchor="start">2  Coordinate actual changes and accept a compatible batch</text>
+<text x="64" y="524" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start">Check additions AND removals, shared users, pair interactions and net resource-load changes.</text>
+<rect x="40" y="591" width="1120" height="96" rx="12" fill="#f3eef8" stroke="#7850a4"/>
+<text x="64" y="626" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#7850a4" text-anchor="start">Across the decision: MU validity and complete-return reserve</text>
+<text x="64" y="660" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start">Renew before use-window coverage is lost; receive weights use current channels.</text>
+<rect x="40" y="732" width="176" height="55" rx="5" fill="#edf3fa" stroke="#d7e0e9"/>
+<text x="128.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Prepare</text>
+<rect x="220" y="732" width="146" height="55" rx="5" fill="#fff2d9" stroke="#d7e0e9"/>
+<text x="293.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Request</text>
+<rect x="370" y="732" width="206" height="55" rx="5" fill="#edf3fa" stroke="#d7e0e9"/>
+<text x="473.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Local work</text>
+<rect x="580" y="732" width="126" height="55" rx="5" fill="#fff2d9" stroke="#d7e0e9"/>
+<text x="643.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Reply</text>
+<rect x="710" y="732" width="146" height="55" rx="5" fill="#eef7f3" stroke="#d7e0e9"/>
+<text x="783.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Accept</text>
+<rect x="860" y="732" width="236" height="55" rx="5" fill="#f3eef8" stroke="#d7e0e9"/>
+<text x="978.0" y="766" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle">Commit / return</text>
+<line x1="1160" y1="716" x2="1160" y2="803" stroke="#b94b45" stroke-width="3"/>
+<text x="1160" y="828" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#b94b45" text-anchor="end">Deadline</text>
+<text x="40" y="827" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526579" text-anchor="start">Request, reply and commit budgets include propagation AND payload serialization.</text>
+<text x="40" y="872" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" fill="#17324d" text-anchor="start">Fewer dependent exchanges + smaller exact messages = more room for slower, lower-bandwidth links.</text>
+</svg>

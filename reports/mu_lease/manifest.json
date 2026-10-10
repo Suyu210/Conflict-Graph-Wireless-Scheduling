@@ -1,0 +1,24 @@
+{
+  "snapshot_count": 48,
+  "unique_snapshot_groups": 1032,
+  "rows": 2064,
+  "coupling_limit": 0.5,
+  "assumed_drifts_per_user_per_ms": [
+    0.002,
+    0.01
+  ],
+  "evaluated_ages_ms": [
+    0,
+    2,
+    5,
+    10,
+    25,
+    50
+  ],
+  "interpretation": "Deterministic channel-drift sensitivity; no measured channel aging or changed scheduling objective.",
+  "source_sha256": {
+    "reports/local_adaptive/snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "rrmbg/mu_orthogonality.py": "95f4df151b338e88384c005cab630387e7ef7bab3d60182b33d08728a0171b04",
+    "experiments/run_mu_lease_study.py": "5e491499f31ebcad063b5aba3483a40f22ca436352602a2ff755341d3be56e3e"
+  }
+}

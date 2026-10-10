@@ -1,0 +1,31 @@
+{
+  "executed_utc": "2026-10-07T15:39:02.509147+00:00",
+  "python": "3.14.3",
+  "numpy": "2.5.3",
+  "snapshots_file": "reports/boundary_scheduling/snapshots.json",
+  "snapshots_sha256_lf": "38cdaba6f804cd149c71e5420607342829ee5f0f5cba65076ff586216e63c8c5",
+  "source_sha256_lf": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_guarded_marginal_study.py": "b28ef89c58d028f0da2abbeb225e6f6cb24d06118a6fdfa853dedec73546a3e1"
+  },
+  "counts": {
+    "independent_snapshots": 48,
+    "paired_conditions": 3,
+    "timing_replays": 3,
+    "methods": 3,
+    "rows": 1296
+  },
+  "protocol": "Follow-up designed after the boundary-scheduling comparison, reusing its frozen main inputs. Warm-up all three methods once; shuffled method order per case/replay. Serial CPU execution. Complete-call timing includes each method, complete objective evaluation and independent feasibility validation. Snapshot reconstruction and graph building timed together separately. No CPU affinity pinning or OS isolation. No GPU or network execution. No hard deadline or speedup claim.",
+  "guarantee": "Guarded method returns max of unchanged WDR and true-objective marginal on the same original objective. This guarantee concerns objective only, not throughput or fairness.",
+  "artifact_sha256_lf": {
+    "raw.csv": "8424d6b39be0dfc7857b1b8e559912a613ce144f8e78bdb2c2b2ce015ba67849",
+    "summary.csv": "366e40665df8a93b067ffb50a0ed8d6c4aa3bd7055d8e2dee818d4af1d503bd5"
+  }
+}

@@ -1,0 +1,19 @@
+method,budget_ms,required_quality_fraction,required_joint_success_fraction,tested_rtts_ms,qualifying_rtts_ms,largest_tested_qualifying_rtt_ms,monotonicity_assumed
+batch_transport_legacy,25.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_transport_legacy,25.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_transport_legacy,50.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_transport_legacy,50.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_transport_legacy,100.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_transport_legacy,100.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_deadline_reserved,25.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_deadline_reserved,25.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_deadline_reserved,50.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,False
+batch_deadline_reserved,50.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,False
+batch_deadline_reserved,100.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]","[2.0, 5.0, 10.0]",10.0,False
+batch_deadline_reserved,100.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]","[2.0, 5.0, 10.0]",10.0,False
+batch_completion,25.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_completion,25.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]",[],,False
+batch_completion,50.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,False
+batch_completion,50.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,False
+batch_completion,100.0,0.9,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,False
+batch_completion,100.0,0.95,0.9,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,False

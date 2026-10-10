@@ -1,0 +1,71 @@
+{
+  "study": "Exact opportunity-cost locality on weighted paths",
+  "research_date_utc": "2026-10-07",
+  "config": {
+    "samples": 512,
+    "seed": 20261007,
+    "lengths": [
+      65,
+      129,
+      257,
+      513
+    ],
+    "radii": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24
+    ]
+  },
+  "families": {
+    "uniform": [
+      0.0,
+      1.0
+    ],
+    "near_equal_025": [
+      0.75,
+      1.0
+    ],
+    "near_equal_005": [
+      0.95,
+      1.0
+    ],
+    "equal": [
+      1.0,
+      1.0
+    ]
+  },
+  "design": "Independent paths per family, length and trial; one central root per path. Equal weights are one deterministic control per length. Radii share each path.",
+  "uncertainty": "Sample standard errors for means; Wilson 95% intervals for certificate proportions. Descriptive Monte Carlo uncertainty, not a multiple-comparison test.",
+  "boundary_model": "Unknown incoming messages in [0,1]; both actual ends outside all main-study windows.",
+  "validation": {
+    "interval_containment_failures": 0,
+    "incorrect_sign_certificates": 0,
+    "non_nested_intervals": 0
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "platform": "Windows",
+    "machine": "AMD64"
+  },
+  "source_sha256_lf": {
+    "rrmbg/locality.py": "9cb03439b2b139a702a703dac15a025f5fc9648a2c8f162447ccd14cb36d3eeb",
+    "experiments/run_locality_study.py": "acfefd2b0a9b5ec211dfc22a9c7738a8ee6f5e60dc3dd4b0881f794242a8058c"
+  },
+  "artifact_sha256_lf": {
+    "trials.csv": "373f20715e2f3507c902f6d3ef9aeedbc8848c9552201eaa8afcde2b1eee24ae",
+    "summary.csv": "1602d27a8b272157366b1418514df80b9b31c0ff0f55c2270c1f0a66bb0afedc",
+    "counterexamples.csv": "bc47674611135c080d298526faa16322ede0ee6bf349c71906f4e311f0d3ed09"
+  },
+  "row_counts": {
+    "trials.csv": 49184,
+    "summary.csv": 128,
+    "counterexamples.csv": 16
+  }
+}

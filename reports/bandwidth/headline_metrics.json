@@ -1,0 +1,105 @@
+{
+  "pairs": [
+    {
+      "title": "Lower bandwidth",
+      "deadline_ms": 100,
+      "paired_calls": 216,
+      "anchor": {
+        "rtt_ms": 2.0,
+        "rate_mbps": 5.0,
+        "mean": 67.66795879620649,
+        "median": 67.6289499970153,
+        "p95": 98.95272500216379,
+        "p99": 100.88669500692049,
+        "on_time": 209,
+        "mean_objective": 109.05425338867639
+      },
+      "candidate": {
+        "rtt_ms": 2.0,
+        "rate_mbps": 2.0,
+        "mean": 63.351208333524816,
+        "median": 63.1799500042689,
+        "p95": 95.25800000847084,
+        "p99": 96.51504999419558,
+        "on_time": 216,
+        "mean_objective": 109.05425338867639
+      },
+      "equal_objectives": 216,
+      "improved_objectives": 0,
+      "minimum_objective_delta": 0.0
+    },
+    {
+      "title": "Larger RTT",
+      "deadline_ms": 100,
+      "paired_calls": 216,
+      "anchor": {
+        "rtt_ms": 5.0,
+        "rate_mbps": 2.0,
+        "mean": 78.84100277711966,
+        "median": 86.89984999364242,
+        "p95": 97.21289999652072,
+        "p99": 98.67224999252358,
+        "on_time": 216,
+        "mean_objective": 108.64070703133027
+      },
+      "candidate": {
+        "rtt_ms": 10.0,
+        "rate_mbps": 2.0,
+        "mean": 70.95017731451124,
+        "median": 76.23210000019753,
+        "p95": 94.61292500418494,
+        "p99": 96.98790500042378,
+        "on_time": 216,
+        "mean_objective": 108.70711041777216
+      },
+      "equal_objectives": 203,
+      "improved_objectives": 13,
+      "minimum_objective_delta": 0.0
+    },
+    {
+      "title": "Relax both requirements",
+      "deadline_ms": 100,
+      "paired_calls": 216,
+      "anchor": {
+        "rtt_ms": 0.0,
+        "rate_mbps": 5.0,
+        "mean": 74.37600277767666,
+        "median": 83.24060000450118,
+        "p95": 96.76777500499156,
+        "p99": 98.84954500448657,
+        "on_time": 216,
+        "mean_objective": 109.05425338867639
+      },
+      "candidate": {
+        "rtt_ms": 5.0,
+        "rate_mbps": 2.0,
+        "mean": 67.5701208339753,
+        "median": 75.60209999792278,
+        "p95": 96.24644999712473,
+        "p99": 98.0873349988542,
+        "on_time": 216,
+        "mean_objective": 109.05425338867639
+      },
+      "equal_objectives": 216,
+      "improved_objectives": 0,
+      "minimum_objective_delta": 0.0
+    }
+  ],
+  "fixed": {
+    "fixed_reference": {
+      "calls": 486,
+      "mean_bytes": 10623.58024691358,
+      "mean_complete_ms": 32.49153148137017
+    },
+    "fixed_compact": {
+      "calls": 486,
+      "mean_bytes": 3843.462962962963,
+      "mean_complete_ms": 32.50103004138659
+    }
+  },
+  "source_sha256": "bf88684b49440e30ce547084daf341fbc76b5f8cad9adba046e74e09b15df51c",
+  "inputs": {
+    "reports\\bandwidth\\mu\\runs.csv": "292d25e1d2ef99b70ffab98d68a3a2d0babf0e5b5717ef68a3fddd8f94b941f6",
+    "reports\\bandwidth\\fixed\\runs.csv": "ea0775249635633cda391dcaa2ce92d5b7ad2bcf57761153d56cdce603d7c978"
+  }
+}

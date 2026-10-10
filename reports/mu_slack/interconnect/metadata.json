@@ -1,0 +1,45 @@
+{
+  "study": "Paired equivalent service and interconnect load",
+  "source_directory": "reports/mu_slack/mu",
+  "input_hashes": {
+    "manifest.json": "b8850c53071300ea61b2149bf1cda6579a644b400390482c24e1aae2c39144f7",
+    "runs.csv": "3a464196263f6c4af0a8b20aed50205e7e8aac1b9efadb2d9e411e35c9e85e04",
+    "runs_001.jsonl.gz": "d7fa93f7b0ede4f3541c2a4611c81ebaa5c011ae83a21baff0028710fb4d5c25",
+    "runs_002.jsonl.gz": "e3ebe3f76ccf19f713d978f0b0195493d009e5f2b7b7347008c128012e26c1ed",
+    "runs_003.jsonl.gz": "223bd82811692018472728ab604e5ab5d2ed7458da1c6218a863d394f000215a"
+  },
+  "analyzer_sha256": "847434972bc7c98d98bbeef3776910d42c4ff290ab0afcb9f4ee7ad50690985b",
+  "output_hashes": {
+    "comparisons.csv": "81689a1a4f0408e25d5e7a17734b8f32685b0f5da71672e0a102b933b9ecb8ec",
+    "paired_objectives.csv": "106796d1d70da8e407e42f3e1186cda3625b79f56ebab260fecfbc80cc30556b",
+    "service_frontier.csv": "d82bb839e2cd155ddb528221123a0ad1d86f9b188d1f2dec176e79a062487e9b",
+    "payload_load.csv": "cfbb82027e9c8a64116c339baf13c2a5d115b488a0622833e35a769c601bb71a"
+  },
+  "input_calls": 13824,
+  "anchor_cells": 16,
+  "calls_per_cell": 216,
+  "candidate_comparisons": 224,
+  "profile_rows": 1120,
+  "paired_rows": 48384,
+  "frontier_rows": 320,
+  "profiles": [
+    "mean",
+    "median",
+    "p95",
+    "p99",
+    "all_four"
+  ],
+  "definitions": {
+    "anchor": "Every original-lease cohort/deadline/RTT cell, including cold and warm frames",
+    "pair": "Same snapshot, objective condition, replay, and physical frame; same cohort and deadline",
+    "quality": "Every paired candidate objective is at least the anchor objective minus 1e-8; no reference or aggregate-quality substitution",
+    "timely": "Candidate fraction of actual complete_wall_ms <= deadline is no smaller than the anchor fraction",
+    "completion": "Each named profile requires that complete-time statistic be no larger than its anchor; all_four requires mean, median, P95 and P99 simultaneously",
+    "quantile": "Linear interpolation at (n-1)*q within the recorded complete-time sample, as NumPy method=linear; RTT values themselves are never interpolated",
+    "frontier": "Largest passing recorded RTT in the same cohort/deadline; empty if none; no monotonicity assumption",
+    "scope": "An empirical comparison of these repeated calls, not a distributional or reliability guarantee",
+    "input_accounting": "Original measured completion includes injected refresh/worker RTT, half-RTT commit waits and caller validation; actual network bytes remain zero",
+    "payload": "8*f*mean_encoded_bytes bits/s at fixed f; 100 decisions/s is a derived design example, not an achieved single-worker rate or measured throughput",
+    "capacity": "Payload rate is an aggregate average capacity lower bound for stable service. Header, framing, retries, burst queues, topology, concurrency, and bandwidth-induced delay are not modeled; sufficient link capacity and hardware cost are not established"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "study": "Complete schedules from adaptive local count-state certificates",
+  "research_date_utc": "2026-10-07",
+  "config": {
+    "samples": 16,
+    "seed": 20261008,
+    "lengths": [
+      17,
+      33,
+      65
+    ],
+    "caps": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  "model": {
+    "users_per_block": 2,
+    "threshold": 2,
+    "option_order": [
+      "LR",
+      "L",
+      "R"
+    ],
+    "user_order": "block index, then user index",
+    "final_choice": "last remaining option",
+    "tie_rule": "include tested candidate"
+  },
+  "families": {
+    "uniform": [
+      0.0,
+      1.0
+    ],
+    "near_equal": [
+      0.95,
+      1.0
+    ]
+  },
+  "scenarios": {
+    "mixed": {
+      "eta": 0.18,
+      "lam": 0.35
+    },
+    "strong_mixed": {
+      "eta": 0.18,
+      "lam": 0.8
+    }
+  },
+  "methods": [
+    "exact_dp",
+    "reward_greedy",
+    "marginal_greedy",
+    "cap_0",
+    "cap_1",
+    "cap_2",
+    "cap_4",
+    "adaptive"
+  ],
+  "sampling": "Independent arrays per family/length/trial. Both penalty scenarios and all algorithms reuse each array. Radius comparisons are paired; lengths are independently sampled.",
+  "uncertainty": "Standard errors use the independent trials within each configuration. Method and penalty rows sharing a trial are not independent observations.",
+  "reference": "One full-chain exact DP with traceback; all algorithms are evaluated on the identical complete objective.",
+  "loss_certificate": "Sum of max(0,-lower) after inclusion and max(0,upper) after exclusion. At each step the envelope is conditioned on every earlier decision. Floating point, no outward rounding; validation tolerance 1e-9.",
+  "regret": "max(0, reference minus returned value), after asserting any negative difference is no smaller than -1e-9. Per-user normalization divides by 2*blocks; relative normalization divides by the positive reference optimum.",
+  "work_metric": "Local methods: block-table visits in both forced-branch message sweeps at every evaluated radius. Exact DP: B visits in its one forward chain pass. Greedy baselines: zero count-message visits, omitted from the work plot. This metric excludes table building and traceback and is not runtime.",
+  "timing": "One perf_counter wall-clock observation per method per case, in fixed method order, including table construction and result recovery. No process isolation, warmup protocol, or repeated timing trials; this is a description of the current CPU implementation, not a controlled performance benchmark.",
+  "verification": "Recompute every deterministic CSV field and decision trace exactly. Exclude elapsed_seconds and summary median_elapsed_seconds from reproduction comparisons; validate complete original CSV and figure hashes without replacing recorded timing observations.",
+  "trace_selection": "Trial 0, 33 blocks, mixed penalties, both families; empty if 33 is not requested.",
+  "validation": {
+    "negative_regret_failures": 0,
+    "loss_certificate_failures": 0,
+    "exact_or_adaptive_optimality_failures": 0,
+    "invalid_choices": 0,
+    "value_mismatches": 0
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+  },
+  "source_sha256_lf": {
+    "rrmbg/resource_chain.py": "19d269f1507e3a9986faa79fc5b4e3f7f5c457f8420abd97b8e4c978780e038d",
+    "rrmbg/local_scheduler.py": "5faed43e52a462136faf47626e29a815a7518e1778e2ff39c4efbc238cb05ac4",
+    "tests/test_local_scheduler.py": "38bb513ba1782f13143646636cae29ec48ab578cd1b1b17280254e91b42e9a5b",
+    "experiments/run_adaptive_schedule_study.py": "2e9c57bfc6d77600adb048df0198ebe261a87563d14288a023d2160d44987847"
+  },
+  "artifact_sha256": {
+    "raw.csv": "9bf98223716a9c870f0b385cff3c6cbd83bf5061c80aba7fc2901aeba8d96c0e",
+    "summary.csv": "03bbe70aa5a0e66c51bf52902d16e2678f04fdf4ed4d1ece8fbd1f332bb6205f",
+    "decision_traces.json": "3d9028656db71a009a6338875b6b9cbb2dd7c2660ee5d1d3c2de444063cc1c0d",
+    "adaptive_scheduling.png": "7f4f537e00898825401ec443f8106935eeab726b834722aca305ef2af6dd4f91"
+  },
+  "row_counts": {
+    "raw.csv": 1536,
+    "summary.csv": 96
+  },
+  "commands": {
+    "generate": "python experiments/run_adaptive_schedule_study.py --out-dir reports/adaptive_scheduling --samples 16 --seed 20261008 --lengths 17 33 65 --caps 0 1 2 4",
+    "verify": "python experiments/run_adaptive_schedule_study.py --out-dir reports/adaptive_scheduling --verify"
+  }
+}

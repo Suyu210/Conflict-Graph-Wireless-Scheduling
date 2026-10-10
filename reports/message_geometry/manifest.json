@@ -1,0 +1,106 @@
+{
+  "environment": {
+    "numpy": "2.5.3",
+    "python": "3.14.3"
+  },
+  "figure": "message_geometry.png",
+  "figure_note": "Derived visualization; --verify recomputes tables, not rendered pixels.",
+  "hashing": "SHA-256 of UTF-8 text after CRLF and bare CR are normalized to LF; used for all source and CSV/JSON table hashes and text comparisons. Per-trial weights_sha256 instead hashes raw little-endian float64 arrays.",
+  "protocol": {
+    "checks": [
+      "exact advantage containment",
+      "nested root envelopes",
+      "width <= left diameter + right diameter",
+      "both diameters nonincreasing with radius",
+      "two single-block barriers imply zero root width",
+      "two zero profiles imply zero root width",
+      "same observed nonlocal windows and exact advantage gap",
+      "strict two-block cut and perturbation-box checks"
+    ],
+    "families": {
+      "near_equal": [
+        0.95,
+        1.0
+      ],
+      "uniform": [
+        0.0,
+        1.0
+      ]
+    },
+    "floating_point_scope": "No outward rounding; zero/rank-one labels use tolerance, and numerical checks are not formal interval certificates.",
+    "lengths": [
+      33,
+      129,
+      513
+    ],
+    "main_statistic": "Each main cell has six fixed root-action strata with eight independent trials each. Pooled Wilson intervals are descriptive binomial approximations, not rigorous iid-common-p 95% intervals; do not use them for inferential conclusions.",
+    "nonlocal_radii": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      127
+    ],
+    "nonlocal_scope": "Deterministic q2 soft-penalty construction, separate from iid random families.",
+    "numerical_tolerance": 1e-10,
+    "pairing": "Same family/length/trial weights across all penalty scenarios. Lengths, families and main/reset streams are independent.",
+    "radii": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      12
+    ],
+    "reset_lengths": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reset_profile": "T_1 maxplus ... maxplus T_h maxplus E; E(a,b)=-phi(a+b)",
+    "reset_statistic": "Each fixed family/length/scenario cell contains 256 iid trials. Wilson 95% intervals are pointwise binomial approximations, not simultaneous bounds or theorem probabilities.",
+    "reset_trials": 256,
+    "root_selection": "central block; user=trial%2; option=1+(trial//2)%3",
+    "scenarios": {
+      "mixed": [
+        0.18,
+        0.35
+      ],
+      "pair": [
+        0.18,
+        0.0
+      ],
+      "strong": [
+        0.18,
+        0.8
+      ]
+    },
+    "seed": 20261009,
+    "trials_per_family_length": 48
+  },
+  "row_counts": {
+    "geometry_summary": 108,
+    "geometry_windows": 5184,
+    "nonlocal_pairs": 36,
+    "reset_segments": 6144,
+    "reset_summary": 24
+  },
+  "source_sha256_lf": {
+    "experiments/run_message_geometry_study.py": "fe824620717b4a86a83c5db67f724027d371d61b9559bcdc71ed29daecd70800",
+    "rrmbg/message_geometry.py": "3a36526d0194b3e09eb4dcd8d8ff7c1c936cb63cb47bf4f8e1e820b71dd7bcad",
+    "rrmbg/resource_chain.py": "19d269f1507e3a9986faa79fc5b4e3f7f5c457f8420abd97b8e4c978780e038d"
+  },
+  "table_sha256_lf": {
+    "geometry_summary.csv": "dde22a9ba344a93172f2bffbdb0d054bfdb73844cfd669ed6e759de6b3d88249",
+    "geometry_windows.csv": "9d6e40b1010db50e0b296c60e3bc95bcf4505f8cc103d0ffeb697ded1f519ce7",
+    "nonlocal_pairs.csv": "0d094a6cece33ff7b78dd67cb5cd751e68ea5f1eb26a26cec5f12a41e02e0468",
+    "reset_segments.csv": "00624eb3c5fa0a8ba1a25eb444e95cb9024d741a6492f1203b2f087d65c00720",
+    "reset_summary.csv": "361dee1e0d2c124d8f36b1e03fc914d7e26a9d934ac497d125dabac0222f0186",
+    "two_block_witness.json": "6fe53701d566d0791e6fe32375f5f077d9800a0643c641e92cc07f14bed67bd4"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "verified_utc": "2026-10-10T07:30:53.779253+00:00",
+  "source_raw_sha256": "249daaa93802bd32c8595f04f1f8b860f3553dfa932f6fe4e1835d4fdf6a7c59",
+  "verifier_sha256": "71018d16fe58467e3edbf3818f7338730363793409ff8cebff228a68ba7d95de",
+  "window": "physical frame start + complete_wall_ms + hold_ms; includes independent caller validation",
+  "calls": 6912,
+  "calls_selecting_mu": 6899,
+  "selected_mu_group_certificates": 47695,
+  "late_calls_selecting_mu": 233,
+  "minimum_coupling_margin": 0.0011568863000792073,
+  "uncovered_groups": 0,
+  "external_validity_classification_changes": 0,
+  "joint95_classification_changes": 0,
+  "failures": []
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+<title id="title">Local reward versus cluster-wide opportunity</title><desc id="desc">A feasible outer-cell schedule serves four users for value 16. Joint MU actions on P, Q, P serve six users for value 22.8. The numbers are illustrative, not measured throughput.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#526579"/></marker></defs>
+<rect width="1200" height="740" rx="16" fill="#ffffff"/>
+<text x="40" y="48" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#17324d" text-anchor="start">A small local sacrifice can open a larger opportunity</text>
+<text x="40" y="80" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#526579" text-anchor="start">Illustrative rewards: each SU action is worth 4; each two-user MU action is worth 7.6.</text>
+<rect x="40" y="111" width="530" height="476" rx="16" fill="#f8fafc" stroke="#d7e0e9"/>
+<text x="63" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17324d" text-anchor="start">Single-user resource use</text>
+<text x="253" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="middle">Band P</text>
+<text x="447" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="middle">Band Q</text>
+<text x="64" y="264" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#2463a3" text-anchor="start">A</text>
+<rect x="144" y="224" width="184" height="68" rx="8" fill="#edf3fa" stroke="#2463a3"/>
+<text x="236" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#2463a3" text-anchor="middle">UE 1 (SU)</text>
+<rect x="338" y="224" width="184" height="68" rx="8" fill="#edf3fa" stroke="#2463a3"/>
+<text x="430" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#2463a3" text-anchor="middle">UE 2 (SU)</text>
+<text x="64" y="358" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#7850a4" text-anchor="start">B</text>
+<rect x="144" y="318" width="184" height="68" rx="8" fill="#faeeec" stroke="#b94b45"/>
+<text x="236" y="360" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#b94b45" text-anchor="middle">blocked</text>
+<rect x="338" y="318" width="184" height="68" rx="8" fill="#faeeec" stroke="#b94b45"/>
+<text x="430" y="360" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#b94b45" text-anchor="middle">blocked</text>
+<text x="64" y="452" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#14796c" text-anchor="start">C</text>
+<rect x="144" y="412" width="184" height="68" rx="8" fill="#edf3fa" stroke="#14796c"/>
+<text x="236" y="454" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#14796c" text-anchor="middle">UE 5 (SU)</text>
+<rect x="338" y="412" width="184" height="68" rx="8" fill="#edf3fa" stroke="#14796c"/>
+<text x="430" y="454" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#14796c" text-anchor="middle">UE 6 (SU)</text>
+<text x="305" y="552" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#17324d" text-anchor="middle">4 users served · total reward 16</text>
+<rect x="630" y="111" width="530" height="476" rx="16" fill="#f8fafc" stroke="#14796c"/>
+<text x="653" y="151" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#14796c" text-anchor="start">Coordinated MU reuse</text>
+<text x="843" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="middle">Band P</text>
+<text x="1037" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="middle">Band Q</text>
+<text x="654" y="264" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#2463a3" text-anchor="start">A</text>
+<rect x="734" y="224" width="184" height="68" rx="8" fill="#e7f3ef" stroke="#2463a3"/>
+<text x="826" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#2463a3" text-anchor="middle">UE 1 + 2 (MU)</text>
+<rect x="928" y="224" width="184" height="68" rx="8" fill="#ffffff" stroke="#d7e0e9"/>
+<text x="1020" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#526579" text-anchor="middle">unused here</text>
+<text x="654" y="358" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#7850a4" text-anchor="start">B</text>
+<rect x="734" y="318" width="184" height="68" rx="8" fill="#ffffff" stroke="#d7e0e9"/>
+<text x="826" y="360" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#526579" text-anchor="middle">unused here</text>
+<rect x="928" y="318" width="184" height="68" rx="8" fill="#e7f3ef" stroke="#7850a4"/>
+<text x="1020" y="360" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#7850a4" text-anchor="middle">UE 3 + 4 (MU)</text>
+<text x="654" y="452" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#14796c" text-anchor="start">C</text>
+<rect x="734" y="412" width="184" height="68" rx="8" fill="#e7f3ef" stroke="#14796c"/>
+<text x="826" y="454" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#14796c" text-anchor="middle">UE 5 + 6 (MU)</text>
+<rect x="928" y="412" width="184" height="68" rx="8" fill="#ffffff" stroke="#d7e0e9"/>
+<text x="1020" y="454" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#526579" text-anchor="middle">unused here</text>
+<text x="895" y="552" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#14796c" text-anchor="middle">6 users served · total reward 22.8</text>
+<line x1="581" y1="353" x2="618" y2="353" stroke="#526579" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="40" y="627" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start">A and C each give up 0.4 of local reward; B gains a feasible joint action worth 7.6.</text>
+<text x="40" y="657" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start">The change releases band Q at both neighbors. MU improves the resource arrangement;</text>
+<text x="40" y="687" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start">it does not remove the conflict rule between adjacent cells.</text>
+<text x="40" y="725" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">Checked nine-action example using the retained multi-cell hard-conflict model; not an experimental gain.</text>
+</svg>

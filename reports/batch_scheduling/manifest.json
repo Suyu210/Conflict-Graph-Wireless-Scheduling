@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-10-10T05:14:27.482711+00:00",
+  "status": "complete",
+  "seed": 20261010,
+  "trials_per_original_preset": 12,
+  "replays": 3,
+  "structured_trials": 4,
+  "independent_blocks": 8,
+  "timed_trials": 3,
+  "budgets_ms": [
+    25.0,
+    50.0
+  ],
+  "methods": [
+    "greedy_wdr",
+    "guarded_marginal",
+    "boundary_guided",
+    "boundary_random",
+    "batch_single",
+    "batch_commit_one",
+    "batch_multi",
+    "batch_thread4",
+    "batch_unshared"
+  ],
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "677b39011470a17d74d76d452932870e57f2599779b70a26125eafd19b2186fe"
+  },
+  "input_source_sha256": "38cdaba6f804cd149c71e5420607342829ee5f0f5cba65076ff586216e63c8c5",
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "thread_workers": 4,
+    "thread_pool": "cold pool constructed inside each call",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "accounting": {
+    "fixed_budget": "32 region attempts, max region size 14; proposal count and B&B node work differ",
+    "batch": "4 rounds x 8 regions; K=1 or K=8; original WDR warm start included",
+    "boundary": "32 regions, 4096 B&B node limit per region",
+    "timed": "whole-call cooperative deadline; fixed maximum 512 regions; late returns recorded; objective_by_budget is null if no validated event is available",
+    "graph": "shared_graph_build_ms records shared snapshot unpacking and graph construction once per case",
+    "complete_wall_ms": "algorithm call including warm start and its validation, followed by independent external validation",
+    "excluded": "candidate generation, graph construction, result serialization and file I/O",
+    "protocol": "new batch packed logical request/response/commit counters; network not executed",
+    "legacy_payload": "legacy boundary summary bytes reported in a separate column; not equivalent to complete protocol",
+    "comparisons": "fixed-region budgets are not equal operation budgets; compare quality, counted work and measured wall time jointly"
+  },
+  "completed_utc": "2026-10-10T05:19:30.571389+00:00",
+  "calls": 4716,
+  "snapshots": 52,
+  "artifacts": {
+    "communication_batches.png": "fae45120fd7fa69d9b5e789b49998042b39f0c60a17ace3db2a46cade84c4f64",
+    "quality_runtime.png": "05cfe04c73c251e4b6af13efc685987cefdf779adfae0bee2c4c3ca341dede40",
+    "runs.csv": "411abbd6fb72e39fae651e8bc6a7f01de0c88254b063754a1bdfe5bfc2e8517e",
+    "runs.jsonl": "6fafbfaa89f8c4562ec146815a8b1f47032898127d6cd4b3da6cf78d6b471947",
+    "snapshots.json": "2e43bb0e938b1ea6113f9ac45f3bee3a5361fc510037b600ab71c07683564c6a",
+    "summary.csv": "675ffbbfc11fbe88e7d123291b90103850568f9677873b2420676131f3ea184a",
+    "timed_quality.png": "ddd1d98ea94251ffcce22991c25de2865a4a3ee77eb88d01d076d6945e70d847",
+    "execution_sources/run_batch_scheduler_study.py": "677b39011470a17d74d76d452932870e57f2599779b70a26125eafd19b2186fe"
+  },
+  "execution_runner_archive": "execution_sources/run_batch_scheduler_study.py",
+  "verification_source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c"
+  },
+  "postprocessing": {
+    "changes": [
+      "Corrected the accepted-batch-width chart label to specify successful batches and zero for calls without a batch.",
+      "Added verification of the archived execution script and unchanged measurement functions."
+    ],
+    "source_hashes_meaning": "source_hashes are the frozen versions used during all measured calls; verification_source_hashes describe the current runner after label and provenance checks.",
+    "unchanged": "All algorithms, measured functions, recorded timings, selections, counters, and CSV data."
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "status": "complete",
+  "created_utc": "2026-10-10T17:31:12.279542+00:00",
+  "seed": 20261010,
+  "source_hashes": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "rrmbg/guarded_marginal.py": "9f37532431f276b258430fbdf3f6c975ce488c74f5d688ac6c71415701184372",
+    "rrmbg/batch_scheduler.py": "84d9ac539109c313999d619030a31aed5c8ea218e3bfd1e2d9f68bf1f032c91b",
+    "rrmbg/adaptive_batch_scheduler.py": "0e91e70921f93876b5a4f5f4464d477b375af7f218562846caffbbaea90ae469",
+    "rrmbg/local_adaptive_scheduler.py": "13eb32e46ecac04d04e2f02dfb610f207a1c5630f4a2b8c40d9ae2dd26525505",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292",
+    "experiments/run_batch_scheduler_study.py": "e7f4a3db46612120f3bbac3bdf171bb208d9a8fc70e140ed95c6bbea2271163c",
+    "experiments/run_adaptive_batch_study.py": "e15228fed026f95f89bd88264fbd5a862b16727860e5f593b79e15107d15dcaa",
+    "experiments/run_local_adaptive_study.py": "22029414250f7bbb818bf860f26587c95938e92846484b508cacd84fcc768a65",
+    "rrmbg/deadline_local_scheduler.py": "c7c7c26f6fee434a0049da8e17c64c103d771cdb99011f363a63f6a923a6f08c",
+    "experiments/run_deadline_local_study.py": "f51d3f30f28533012bfc989e61bd23548576a23ce7a117809128e43bc71de22d",
+    "rrmbg/completion_budget_scheduler.py": "f963ae524a106877b9c18e8f8406dfac6dc53d1df713271de1b8644fedfb6660",
+    "rrmbg/mu_orthogonality.py": "ed99b1bf516e874afe65815eecfb42a1b63338675fd32c2adbb69fd9b61a3634",
+    "rrmbg/mu_lease_scheduler.py": "683cdd315657d7d64cc8ad6e2603dbc7259ccaa2ce3a34753c9d674a0810f117",
+    "experiments/run_completion_mu_study.py": "c2561e8f24ce0abb5cd1a5c562613ea8603e7f84cdd72d9b79af2d7bd1b3e518",
+    "rrmbg/slack_aware_scheduler.py": "c94af805a2799214edaebf37599d6208ae592d245e45408fc26028eda4345df0",
+    "rrmbg/mu_slack_scheduler.py": "f4dac0b23ba2ec4c675c9517da3dc5a084bf027659a313f4719b36aa15aec223",
+    "experiments/run_mu_slack_study.py": "fb88742a38853a0c8aef65da7f50ae14c6b2462f2a47404f807daeb0677b66c1"
+  },
+  "source_snapshots_sha256": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+  "source_references_sha256": "9c18c416c72db063e34d79f34c1e5e7ea7c9365e2e1001f5c02a3e3fc6860885",
+  "replays": 3,
+  "frames_per_stream": 6,
+  "frame_interval_ms": 150.0,
+  "hold_ms": 1.0,
+  "timed_trials": 3,
+  "methods": [
+    "old_refresh",
+    "old_lease",
+    "margin_only",
+    "margin_value_gate"
+  ],
+  "raw_trace_files": [
+    "runs_001.jsonl.gz",
+    "runs_002.jsonl.gz",
+    "runs_003.jsonl.gz"
+  ],
+  "case_conditions_per_shard": 4,
+  "settings": [
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 25.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 2.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 5.0
+    },
+    {
+      "cohort": "slow",
+      "drift_per_ms": 0.0002,
+      "budget_ms": 100.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "static",
+      "drift_per_ms": 0.0,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 0.0
+    },
+    {
+      "cohort": "fast",
+      "drift_per_ms": 0.002,
+      "budget_ms": 50.0,
+      "injected_rtt_ms": 10.0
+    }
+  ],
+  "execution": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "backend": "serial NumPy",
+    "actual_network_bytes": 0,
+    "gpu_execution": false
+  },
+  "controls": {
+    "max_rounds": 4,
+    "max_regions_per_round": 8,
+    "max_region_size": 14,
+    "proposal_budget_per_round": 40,
+    "retained_fraction": 0.5,
+    "outer_tail_floor_ms": 1.0,
+    "caller_validation_reserve_ms": 1.0,
+    "protected_completed_worker_waves": 2,
+    "min_relative_gain_per_ms": 0.0001,
+    "history_decay": 0.5,
+    "historical_prediction": "max(last completed wave gain, .5 * previous completed wave gain), including zero gain",
+    "zero_rtt_gate": false,
+    "gate_interpretation": "Cost-value heuristic for the next wave; prepared-region sum bounds only those regions, never a global optimality gap"
+  },
+  "accounting": {
+    "cold_and_warm": "Every six-frame stream includes first certification; independent cache per method/setting/replay",
+    "inputs": "Exact previous54 snapshots and360 fresh-at-frame references; objective and candidate rewards unchanged",
+    "physical_age": "Prescribed frame start plus the elapsed duration of this call, independent of runner execution order",
+    "transport": "Real blocking refresh and worker RTT waits and half-RTT commit waits; actual network bytes zero",
+    "complete": "Synchronous return plus objective, fresh-receiver and guarded certificate checks; exact complete+hold certificate coverage independently reconstructed",
+    "exchanges": "Refresh and worker request/reply waves; single-way commit notices are separate and included in bytes/messages/time",
+    "prediction": "Only configured floors and costs already observed by the same cache stream/call; quality references are never supplied to the algorithm",
+    "joint95": "Every call: complete within D, actual-complete MU validity, at least95% fresh-reference gain over SU-only WDR"
+  },
+  "completed_utc": "2026-10-10T17:41:39.074099+00:00",
+  "calls": 13824,
+  "case_conditions": 12,
+  "references": 360,
+  "artifacts": {
+    "snapshots.json": "0116072c11a17d213f511988d2c0bc721a25dc4f4a0c1e8b534dc34e8a5e218f",
+    "references.jsonl.gz": "9c18c416c72db063e34d79f34c1e5e7ea7c9365e2e1001f5c02a3e3fc6860885",
+    "runs.csv": "3a464196263f6c4af0a8b20aed50205e7e8aac1b9efadb2d9e411e35c9e85e04",
+    "summary.csv": "f4d8d0fe3fa947a388d178c7593f5437489fc1c49034a24d059353ac1d9f2503",
+    "tolerance_summary.csv": "168b0a9fc8c000177361516611ba73726080ed3fb3de9d5fda97a4c2d43e6362",
+    "joint_service.png": "704cdb98dcf1ebfcd67b0e832191138adb4950bc1330d60074e46e9dbb366394",
+    "completion_tails.png": "fc9720408b561f2174306082e5a1943265b134576df984a8c7f1650c631daca3",
+    "communication.png": "4be8826834811a46570b8e2e3ab119fb4b7d992ef58e44840e5c326821a98574",
+    "drift_controls.png": "25024a1463f913e9017451971de051a000d4ab6bdbddfef67da35ee52b6a6335",
+    "runs_001.jsonl.gz": "d7fa93f7b0ede4f3541c2a4611c81ebaa5c011ae83a21baff0028710fb4d5c25",
+    "runs_002.jsonl.gz": "e3ebe3f76ccf19f713d978f0b0195493d009e5f2b7b7347008c128012e26c1ed",
+    "runs_003.jsonl.gz": "223bd82811692018472728ab604e5ab5d2ed7458da1c6218a863d394f000215a"
+  }
+}

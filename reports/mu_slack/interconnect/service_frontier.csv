@@ -1,0 +1,321 @@
+cohort,budget_ms,anchor_method,anchor_rtt_ms,method,profile,paired_calls,tested_rtts_ms,qualifying_rtts_ms,maximum_tested_rtt_ms,rtt_change_from_anchor_ms,monotonicity_assumed,interpolation_used
+fast,50.0,old_lease,0.0,old_refresh,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,old_refresh,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,old_refresh,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,old_refresh,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,old_refresh,all_four,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,old_lease,mean,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+fast,50.0,old_lease,0.0,old_lease,median,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+fast,50.0,old_lease,0.0,old_lease,p95,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+fast,50.0,old_lease,0.0,old_lease,p99,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+fast,50.0,old_lease,0.0,old_lease,all_four,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+fast,50.0,old_lease,0.0,margin_only,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_only,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_only,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_only,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_only,all_four,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_value_gate,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_value_gate,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_value_gate,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_value_gate,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,0.0,margin_value_gate,all_four,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_refresh,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_refresh,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_refresh,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_refresh,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_refresh,all_four,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,old_lease,mean,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+fast,50.0,old_lease,10.0,old_lease,median,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+fast,50.0,old_lease,10.0,old_lease,p95,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+fast,50.0,old_lease,10.0,old_lease,p99,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+fast,50.0,old_lease,10.0,old_lease,all_four,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+fast,50.0,old_lease,10.0,margin_only,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_only,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_only,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_only,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_only,all_four,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_value_gate,mean,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_value_gate,median,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_value_gate,p95,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_value_gate,p99,216,"[0.0, 10.0]",[],,,False,False
+fast,50.0,old_lease,10.0,margin_value_gate,all_four,216,"[0.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,25.0,old_lease,0.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,25.0,old_lease,0.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,25.0,old_lease,0.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,25.0,old_lease,0.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,25.0,old_lease,0.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,0.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,25.0,old_lease,2.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,25.0,old_lease,2.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,25.0,old_lease,2.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,25.0,old_lease,2.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,25.0,old_lease,2.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,2.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,25.0,old_lease,5.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,25.0,old_lease,5.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,25.0,old_lease,5.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,25.0,old_lease,5.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,25.0,old_lease,5.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,25.0,old_lease,5.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,25.0,old_lease,5.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,25.0,old_lease,5.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,25.0,old_lease,5.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,25.0,old_lease,5.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,5.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,25.0,old_lease,10.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,25.0,old_lease,10.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,25.0,old_lease,10.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,25.0,old_lease,10.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,25.0,old_lease,10.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-10.0,False,False
+slow,25.0,old_lease,10.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-10.0,False,False
+slow,25.0,old_lease,10.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,25.0,old_lease,10.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,0.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,50.0,old_lease,0.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,50.0,old_lease,2.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,50.0,old_lease,2.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,50.0,old_lease,2.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,50.0,old_lease,2.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[2.0],2.0,0.0,False,False
+slow,50.0,old_lease,2.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,2.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,2.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,50.0,old_lease,5.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,5.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,5.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,5.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,5.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,5.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,50.0,old_lease,5.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,50.0,old_lease,5.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,50.0,old_lease,5.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,50.0,old_lease,5.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,0.0,False,False
+slow,50.0,old_lease,5.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,50.0,old_lease,5.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,50.0,old_lease,5.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,50.0,old_lease,5.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,50.0,old_lease,5.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-5.0,False,False
+slow,50.0,old_lease,5.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,50.0,old_lease,5.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,50.0,old_lease,5.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,50.0,old_lease,5.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,50.0,old_lease,5.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,50.0,old_lease,10.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,50.0,old_lease,10.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,50.0,old_lease,10.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,50.0,old_lease,10.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,50.0,old_lease,10.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[10.0],10.0,0.0,False,False
+slow,50.0,old_lease,10.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-10.0,False,False
+slow,50.0,old_lease,10.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,50.0,old_lease,10.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,50.0,old_lease,10.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[5.0],5.0,-5.0,False,False
+slow,50.0,old_lease,10.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,50.0,old_lease,10.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,50.0,old_lease,10.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,0.0,False,False
+slow,100.0,old_lease,0.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,0.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[],,,False,False
+slow,100.0,old_lease,2.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]",[0.0],0.0,-2.0,False,False
+slow,100.0,old_lease,2.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,3.0,False,False
+slow,100.0,old_lease,2.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,2.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,0.0,False,False
+slow,100.0,old_lease,5.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,0.0,False,False
+slow,100.0,old_lease,5.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,5.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0]",2.0,-3.0,False,False
+slow,100.0,old_lease,10.0,old_refresh,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,old_refresh,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,old_refresh,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,old_refresh,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,old_refresh,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,old_lease,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,0.0,False,False
+slow,100.0,old_lease,10.0,old_lease,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,0.0,False,False
+slow,100.0,old_lease,10.0,old_lease,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,0.0,False,False
+slow,100.0,old_lease,10.0,old_lease,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,0.0,False,False
+slow,100.0,old_lease,10.0,old_lease,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0, 10.0]",10.0,0.0,False,False
+slow,100.0,old_lease,10.0,margin_only,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_only,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_only,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_only,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_only,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_value_gate,mean,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_value_gate,median,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_value_gate,p95,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_value_gate,p99,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+slow,100.0,old_lease,10.0,margin_value_gate,all_four,216,"[0.0, 2.0, 5.0, 10.0]","[0.0, 2.0, 5.0]",5.0,-5.0,False,False
+static,50.0,old_lease,0.0,old_refresh,mean,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,old_refresh,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,old_refresh,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,old_refresh,p99,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,old_refresh,all_four,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,old_lease,mean,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+static,50.0,old_lease,0.0,old_lease,median,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+static,50.0,old_lease,0.0,old_lease,p95,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+static,50.0,old_lease,0.0,old_lease,p99,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+static,50.0,old_lease,0.0,old_lease,all_four,216,"[0.0, 10.0]",[0.0],0.0,0.0,False,False
+static,50.0,old_lease,0.0,margin_only,mean,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_only,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_only,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_only,p99,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_only,all_four,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_value_gate,mean,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_value_gate,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_value_gate,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_value_gate,p99,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,0.0,margin_value_gate,all_four,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_refresh,mean,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_refresh,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_refresh,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_refresh,p99,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_refresh,all_four,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,old_lease,mean,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+static,50.0,old_lease,10.0,old_lease,median,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+static,50.0,old_lease,10.0,old_lease,p95,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+static,50.0,old_lease,10.0,old_lease,p99,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+static,50.0,old_lease,10.0,old_lease,all_four,216,"[0.0, 10.0]",[10.0],10.0,0.0,False,False
+static,50.0,old_lease,10.0,margin_only,mean,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_only,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_only,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_only,p99,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_only,all_four,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_value_gate,mean,216,"[0.0, 10.0]",[0.0],0.0,-10.0,False,False
+static,50.0,old_lease,10.0,margin_value_gate,median,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_value_gate,p95,216,"[0.0, 10.0]",[],,,False,False
+static,50.0,old_lease,10.0,margin_value_gate,p99,216,"[0.0, 10.0]",[0.0],0.0,-10.0,False,False
+static,50.0,old_lease,10.0,margin_value_gate,all_four,216,"[0.0, 10.0]",[],,,False,False

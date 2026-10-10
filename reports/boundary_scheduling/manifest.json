@@ -1,0 +1,92 @@
+{
+  "seed": 20261011,
+  "presets": [
+    "toy",
+    "default-a",
+    "default-c",
+    "stretch"
+  ],
+  "conditions": [
+    "hard_binary",
+    "soft_interference",
+    "higher_order"
+  ],
+  "independent_snapshots_per_preset": 12,
+  "timing_replays": 3,
+  "budgets_ms": [
+    10.0,
+    25.0,
+    50.0
+  ],
+  "methods": [
+    "greedy_wdr",
+    "marginal_greedy",
+    "marginal_multistart",
+    "boundary_guided",
+    "boundary_random",
+    "boundary_cyclic"
+  ],
+  "max_region_size": 14,
+  "nodes_per_region_cap": 4096,
+  "fixed_work_regions": 32,
+  "timed_regions_cap": 512,
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "verified_cpu": "Intel Core Ultra 9 185H, 16 cores / 22 logical processors",
+    "verified_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB, driver 591.59",
+    "gpu_execution": false
+  },
+  "budget_choice": "Disjoint pilot initially inspected 2/10/50 ms. Before equivalent vectorization of validation and interval checks, verified initialization took 2.54–7.43 ms and marginal greedy completed in 2.89–10.37 ms. Formal checkpoints were frozen at 10/25/50 ms before held-out runs; pilot.json records the post-optimization confirmation and pilot_before_optimization.json preserves the original measurements. No policy hyperparameter was selected on held-out quality.",
+  "sampling": "One fresh user state and slot per independent snapshot; conditions share the exact candidates. Replays are timing observations, not extra independent samples. Pilot entropy role 2 is disjoint from main role 0 and tiny oracle role 1.",
+  "timing": "One warmed CPU process; shuffled method order independently for every case and replay. Each boundary call includes unchanged WDR, preprocessing, search and incumbent validation. One 50 ms run supplies 10/25/50 ms trajectory prefixes; these are recorded incumbent timestamps, not a hard-real-time API guarantee. Late improvements are unavailable. Whole-run time may exceed budget while stopping an atomic operation. Original graph construction is timed separately on the same candidates; snapshot decoding is excluded; user-state/candidate generation is recorded separately. Reporting/verification/plots are outside solver timers. No CPU pinning or operating-system isolation.",
+  "controls": "Original deterministic WDR is unchanged. True-marginal greedy uses the complete objective. Its restart wrapper uses positive-marginal priority noise 0.25 and keeps the best on-time schedule. Marginal and restart controls expose all valid partial-greedy events, including partial restarts that complete after the outer deadline; original WDR retains its unchanged one-shot interface. Guided/random/cyclic share initialization, boundary representation, local search kernel and caps.",
+  "statistics": "Means and wins/ties/losses use the same 12 independent snapshots per preset/condition; three timing replays are averaged within snapshot for win counts. No pooled-significance or network-generalization claim. All conditions and negative outcomes are retained.",
+  "communication": "No network transport is used: actual_network_bytes=0. Boundary/feedback bytes sum explicitly typed dispatch/reply summaries only for regions sent to the local solver, including repeats. Static region models, headers, synchronization and globally informed root selection are excluded from those bytes. Guided scoring of extra candidate regions uses the full in-memory model and is charged CPU time. These counts are neither transmitted traffic nor end-to-end distributed communication cost or a demonstrated saving.",
+  "convergence": "Positive accepted improvements are monotone after initialization. Budget exhaustion or attempted-region caps do not prove a neighborhood optimum or global optimum. Local search bounds concern the fixed-outside subproblem only.",
+  "verification": "Reconstruct every frozen snapshot from its seed; re-evaluate every recorded selection and trajectory through the original evaluator and independent user/strict-PRB checks; derive all checkpoint/summary tables again; replay fixed-work policies and tiny oracles. Preserve recorded wall-clock observations rather than expecting identical deadlines on rerun.",
+  "hash_policy": "SHA-256 for UTF-8 source/text artifacts after CRLF and CR to LF normalization; binary PNG uses raw SHA-256.",
+  "source_sha256_lf": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "experiments/run_boundary_scheduler_study.py": "4b877d25e0e9c652ecb1a247f809b2b5df46fa9d7d960defe4ff480cbddfd292"
+  },
+  "artifact_sha256_lf": {
+    "snapshots.json": "38cdaba6f804cd149c71e5420607342829ee5f0f5cba65076ff586216e63c8c5",
+    "timed_runs.jsonl": "1ee48b6dd9cfc915d4074c5ed47d097b9f79abd20d903a88f94040f9880b38c3",
+    "checkpoints.csv": "10fce3314b3aae17282595d999012c389a035c19f0739b3d31d6fd004e8b50d5",
+    "timing_summary.csv": "d9f054a33728815d2081befeac18dfcc799eb70bdddc62fab192cefe238faa14",
+    "fixed_work_runs.jsonl": "7a3bcfbaf03ed6727400ea1173ef7b3b773fd0cc4b97a600acb1cb00477ac58d",
+    "fixed_work_summary.csv": "60cd162b65c6281c57cb24ec2a86a5543170a461d765358e7cf4871e81137711",
+    "oracle_references.csv": "5cca4b659a17f249350600bd4e05827a4e58add21a6f0261efad84d8f58b2090",
+    "run_diagnostics.csv": "fdabdeb0179388da62c384b2ba941b9a1b093a3563b3d6325ccb0ace57be4da9",
+    "pilot.json": "dc4a91477b247a36d4f7d584be98774c06feedda533b757c442509235795af49",
+    "pilot_before_optimization.json": "477a84ab1d75093300d934b131f33a8d35608d7fff5ee0e8ff585c6605bb6b8e"
+  },
+  "binary_sha256": {
+    "boundary_scheduling.png": "5be81688a75306ca98562813c51bc5f969b369aa7a15c6ba656df8cc1d8134f5"
+  },
+  "counts": {
+    "snapshots": 60,
+    "timed_runs": 2592,
+    "checkpoints": 7776,
+    "fixed_work_runs": 432,
+    "oracle_rows": 240
+  },
+  "measurement_source_sha256_lf": {
+    "rrmbg/algorithms.py": "06b0a93904bfd5803c343b63832e7855fdd59b1d3b04606d3226b4131802ae1a",
+    "rrmbg/config.py": "47995cb1155d772a04c3044dd69c938d2d10ff25c70a44dbb6ec48ff6d25cca0",
+    "rrmbg/synthetic.py": "5dfb58524ebc95847916c44fe54ad6af70b97e88996fee4e2210b302731dbe5e",
+    "rrmbg/graph.py": "1cf49c8f2071d450341f7bab470820e2aa10d6391f7139a4b6eb51d4f0b1e838",
+    "rrmbg/metrics.py": "ec528cbfa08f71677c83868eaf86d348b2d0cbe23183a922a4a8a39df1006ca1",
+    "rrmbg/boundary_scheduler.py": "a1b082452daaf2036f086da44475de2643a8fb89827fd61d6d9f8caa96d0daa5",
+    "experiments/run_boundary_scheduler_study.py": "1cf07cc2784ea03625b64f7660b19876aa66d598280484e9be14ce6d92c5d7a4"
+  },
+  "postprocessing_change": "After recording, two tick-formatting lines in build_figure removed overlapping minor log-axis labels. Every other function AST and all CSV, JSONL, snapshot and pilot files remained unchanged. measurement_source_sha256_lf preserves the actual measurement source fingerprints; source_sha256_lf identifies the current reproducible rendering/verifier source."
+}

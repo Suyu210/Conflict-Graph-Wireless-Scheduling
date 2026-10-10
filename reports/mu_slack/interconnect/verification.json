@@ -1,0 +1,13 @@
+{
+  "input_calls": 13824,
+  "input_cells": 64,
+  "anchor_cells": 16,
+  "comparison_profiles_verified": 1120,
+  "objective_pairs_verified": 48384,
+  "service_frontiers_verified": 320,
+  "payload_rows_verified": 2,
+  "source_and_input_hashes_match": true,
+  "output_hashes_match": true,
+  "independent_order_statistics": true,
+  "measured_calls_added": 0
+}
